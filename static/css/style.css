@@ -1,0 +1,163 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1512;
+    color: #f5f5f5;
+    line-height: 1.6;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+/* Navbar */
+.navbar {
+    padding: 20px 0;
+    border-bottom: 1px solid #263a31;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.brand span,
+.hero h1 span {
+    color: #32c48d;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #c6d2cc;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #32c48d;
+}
+
+/* Hero */
+.hero {
+    padding: 110px 0 90px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #32c48d;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    margin: 15px 0;
+}
+
+.hero-description {
+    max-width: 600px;
+    margin: auto;
+    color: #aebdb5;
+}
+
+.hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 10px 18px;
+    background: #182820;
+    border-radius: 30px;
+    color: #c6d2cc;
+    font-size: 14px;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #e8bd4b;
+    border-radius: 50%;
+}
+
+/* Features */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding-bottom: 70px;
+}
+
+.feature-card {
+    padding: 25px;
+    border: 1px solid #294237;
+    border-radius: 12px;
+    background: #13221b;
+}
+
+.feature-card h2 {
+    color: #32c48d;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.feature-card p,
+.rules p {
+    color: #aebdb5;
+}
+
+.rules {
+    padding-bottom: 80px;
+}
+
+.rules h2 {
+    margin-bottom: 12px;
+}
+
+/* Footer */
+.footer {
+    padding: 25px 0;
+    text-align: center;
+    border-top: 1px solid #263a31;
+    color: #82948a;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .navbar-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+}

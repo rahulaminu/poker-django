@@ -1,0 +1,85 @@
+# Poker Django
+
+Web-based Poker Game built with Django.
+
+Project ini merupakan aplikasi permainan antara pemain dan CPU untuk keperluan pembelajaran.
+
+## Tech Stack
+
+- Python 3.13
+- Django 5.2
+- HTML
+- CSS
+- JavaScript
+- SQLite
+
+## Main Features
+
+- User authentication
+- Texas Hold'em gameplay
+- Player vs CPU
+- Nine poker hand rankings
+- Game history
+- Player statistics
+
+## Game Rules
+
+- Menggunakan satu deck berisi 52 kartu.
+- Pemain dan CPU masing-masing mendapatkan dua kartu.
+- Lima community cards dibagikan secara bertahap.
+- Pemenang ditentukan berdasarkan kombinasi lima kartu terbaik.
+- Tidak menggunakan sistem taruhan.
+
+
+## Installation
+
+### 1. Clone repository
+
+    git clone https://github.com/rahulaminu/poker-django.git
+    cd poker-django
+
+### 2. Create virtual environment
+
+    py -m venv .venv
+
+### 3. Activate environment
+
+Windows PowerShell:
+
+    .venv\Scripts\Activate.ps1
+
+### 4. Install dependencies
+
+    pip install -r requirements.txt
+
+### 5. Run migrations
+
+    python manage.py migrate
+
+### 6. Start development server
+
+    python manage.py runserver
+
+Open http://127.0.0.1:8000/
+
+## Team Development
+
+Setiap anggota tim mengerjakan tugas berdasarkan pembagian di folder `docs/`.
+
+Gunakan branch terpisah dan Pull Request untuk menggabungkan perubahan ke branch utama.
+
+## Project Structure
+
+```text
+poker-django/
+├── apps/
+│   ├── accounts/
+│   ├── dashboard/
+│   ├── game/
+│   └── history/
+├── config/
+├── docs/
+├── static/
+├── templates/
+├── manage.py
+└── requirements.txt

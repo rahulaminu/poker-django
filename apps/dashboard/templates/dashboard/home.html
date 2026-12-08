@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Poker Game{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <p class="eyebrow">POKER DJANGO PROJECT</p>
+
+        <h1>Welcome to <span>Poker Game</span></h1>
+
+        <p class="hero-description">
+            Learn poker, understand the rules, and test your strategy
+            through a web-based poker game.
+        </p>
+
+        <div class="hero-status">
+            <span class="status-dot"></span>
+            Game system is under development
+        </div>
+    </div>
+</section>
+
+<section class="features container" id="about">
+    <article class="feature-card">
+        <h2>Learn Poker</h2>
+        <p>Pelajari sembilan kombinasi kartu poker.</p>
+    </article>
+
+    <article class="feature-card">
+        <h2>Play Against CPU</h2>
+        <p>Hadapi komputer dalam permainan Texas Hold'em.</p>
+    </article>
+
+    <article class="feature-card">
+        <h2>Game History</h2>
+        <p>Lihat hasil dan riwayat permainan Kamu.</p>
+    </article>
+</section>
+
+<section class="rules container" id="rules">
+    <h2>About the Game</h2>
+    <p>
+        Project ini menggunakan aturan Texas Hold'em tanpa sistem taruhan.
+        Pemain dan CPU akan membandingkan kombinasi lima kartu terbaik
+        untuk menentukan pemenang.
+    </p>
+</section>
+{% endblock %}
