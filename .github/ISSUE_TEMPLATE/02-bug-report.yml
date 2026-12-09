@@ -1,0 +1,82 @@
+
+name: "Bug Report"
+description: "Laporkan bug atau error pada Poker Django."
+title: "[Bug]: "
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Bug Information
+        Jelaskan masalah yang ditemukan. Sertakan langkah untuk mengulanginya.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Ringkasan Bug
+      description: Jelaskan masalah secara singkat.
+      placeholder: "Contoh: Kartu community tidak muncul"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Tingkat Dampak
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah Reproduksi
+      description: Tuliskan langkah untuk menghasilkan error.
+      placeholder: |
+        1. Buka halaman...
+        2. Klik tombol...
+        3. Perhatikan error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: Apa hasil yang seharusnya terjadi?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: Apa yang sebenarnya terjadi?
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Informasi lingkungan pengujian.
+      value: |
+        - OS: Windows
+        - Python: 3.13
+        - Django: 5.2
+        - Browser:
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Logs
+      description: Masukkan pesan error jika tersedia.
+      render: shell
+    validations:
+      required: false

@@ -1,0 +1,56 @@
+
+name: "Feature Request"
+description: "Usulkan fitur atau peningkatan Poker Django."
+title: "[Feature]: "
+labels:
+  - enhancement
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Feature Proposal
+        Gunakan formulir ini untuk mengusulkan fitur baru atau peningkatan fitur yang sudah ada.
+
+  - type: input
+    id: feature_name
+    attributes:
+      label: Nama Fitur
+      placeholder: "Contoh: Statistik kemenangan pemain"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Permasalahan
+      description: Jelaskan masalah atau kebutuhan yang ingin diselesaikan.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solusi yang Diusulkan
+      description: Jelaskan cara kerja fitur yang diinginkan.
+    validations:
+      required: true
+
+  - type: textarea
+    id: benefits
+    attributes:
+      label: Manfaat Fitur
+      description: Jelaskan manfaat fitur untuk pengguna.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Tuliskan kondisi yang harus dipenuhi fitur.
+      placeholder: |
+        - [ ] Kriteria pertama
+        - [ ] Kriteria kedua
+    validations:
+      required: true

@@ -1,0 +1,103 @@
+
+name: "Task / Work Item"
+description: "Buat tugas baru untuk anggota tim Poker Django."
+title: "[Task]: "
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Task Information
+        Isi informasi tugas secara jelas agar anggota tim memahami pekerjaan yang harus dilakukan.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Ringkasan Tugas
+      description: Jelaskan pekerjaan yang akan dilakukan.
+      placeholder: "Contoh: Implementasi Poker Game Engine"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Tentukan tingkat prioritas pekerjaan.
+      options:
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Tujuan
+      description: Jelaskan hasil yang ingin dicapai.
+      placeholder: "Tuliskan tujuan pekerjaan..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Ruang Lingkup
+      description: Tuliskan rincian pekerjaan yang harus dilakukan.
+      placeholder: |
+        - Pekerjaan pertama
+        - Pekerjaan kedua
+        - Pekerjaan ketiga
+    validations:
+      required: true
+
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Deliverables
+      description: Tuliskan hasil akhir yang harus diserahkan.
+      placeholder: |
+        - File yang dibuat
+        - Fitur yang diselesaikan
+        - Dokumentasi
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Tuliskan syarat agar pekerjaan dianggap selesai.
+      placeholder: |
+        - [ ] Kriteria pertama
+        - [ ] Kriteria kedua
+        - [ ] Kriteria ketiga
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Issue atau pekerjaan lain yang harus selesai terlebih dahulu.
+      placeholder: "Contoh: Depends on #1"
+    validations:
+      required: false
+
+  - type: textarea
+    id: target_files
+    attributes:
+      label: Target Files
+      description: Folder atau file yang kemungkinan akan dikerjakan.
+      placeholder: "Contoh: apps/game/logic/"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: duplicate_check
+    attributes:
+      label: Konfirmasi
+      options:
+        - label: Saya sudah memeriksa bahwa tugas serupa belum dibuat.
+          required: true
