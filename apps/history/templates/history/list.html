@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{# PLACEHOLDER dari Hafiz agar view bisa dites. Sabil: timpa file ini dengan UI final. #}
+
+{% block title %}Riwayat | Poker Game{% endblock %}
+
+{% block content %}
+<section class="container">
+    <h1>Riwayat Permainan</h1>
+    <p>
+        Total: {{ stats.total_games }} |
+        Menang: {{ stats.wins }} |
+        Kalah: {{ stats.losses }} |
+        Seri: {{ stats.ties }} |
+        Poin: {{ stats.total_points }}
+    </p>
+
+    {% if has_history %}
+    <ul>
+        {% for item in results %}
+        <li>
+            <a href="{% url 'history:detail' item.pk %}">{{ item.created_at|date:"d M Y H:i" }}</a>
+            - {{ item.outcome }} - {{ item.player_hand_category }} vs {{ item.cpu_hand_category }}
+            - {{ item.points }} poin
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Belum ada riwayat permainan.</p>
+    {% endif %}
+</section>
+{% endblock %}
