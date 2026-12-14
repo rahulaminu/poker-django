@@ -1,0 +1,416 @@
+.poker-table-container {
+  --felt: #14452f;
+  --felt-light: #1a5a3e;
+  --felt-dark: #0f3524;
+  --ink: #f8fafc;
+  --gold: #fde68a;
+  --card-w: 84px;
+  --card-h: 118px;
+
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 1.5rem;
+  border-radius: 12px;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  position: relative;
+
+  /* warna felt tetap #14452f, hanya diberi kedalaman halus */
+  background:
+    radial-gradient(ellipse at 50% 30%, var(--felt-light) 0%, var(--felt) 55%, var(--felt-dark) 100%);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 0 60px rgba(0, 0, 0, 0.25);
+}
+
+.poker-table-container *,
+.poker-table-container *::before,
+.poker-table-container *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Header ---------- */
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.stage-badge {
+  display: inline-block;
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(2px);
+}
+
+/* ---------- Seat & community area ---------- */
+
+.seat,
+.community-area {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.seat h2,
+.community-area h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  min-height: 118px;
+  align-items: center;
+}
+
+/* ---------- Playing card ---------- */
+
+.playing-card {
+  position: relative;
+  width: var(--card-w);
+  height: var(--card-h);
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  user-select: none;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+@media (hover: hover) {
+  .playing-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 12px 20px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+}
+
+.playing-card.suit-red {
+  color: #dc2626;
+}
+
+.playing-card.suit-black {
+  color: #111827;
+}
+
+.card-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  font-weight: 700;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1px 2px;
+  border-radius: 3px;
+}
+
+.card-corner.top-left {
+  top: 4px;
+  left: 5px;
+}
+
+.card-corner.bottom-right {
+  bottom: 4px;
+  right: 5px;
+  transform: rotate(180deg);
+}
+
+.corner-rank {
+  font-size: 0.9rem;
+  letter-spacing: -0.04em;
+}
+
+.corner-suit {
+  font-size: 0.74rem;
+  margin-top: 1px;
+}
+
+.card-center-suit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.35rem;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Card art ---------- */
+
+.card-center-art {
+  position: absolute;
+  inset: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Satu aturan untuk <img> maupun elemen dengan background-image */
+.card-art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 9px;
+  z-index: 1;
+}
+
+.playing-card.has-full-art .card-corner {
+  display: none;
+}
+
+.playing-card.has-full-art .card-art-img {
+  object-fit: fill;
+}
+
+/* ---------- Card back ---------- */
+
+.playing-card.card-back {
+  background: #ffffff;
+  padding: 5px;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.card-back-pattern {
+  flex: 1;
+  border-radius: 6px;
+  border: 1.5px solid #1e3a8a;
+  background-color: #1d4ed8;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.18) 0, rgba(255, 255, 255, 0) 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.22) 0,
+      rgba(255, 255, 255, 0.22) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.22) 0,
+      rgba(255, 255, 255, 0.22) 2px,
+      transparent 2px,
+      transparent 7px
+    );
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Label & panel ---------- */
+
+.hand-label {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.showdown-panel {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.showdown-actions,
+.table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* ---------- Tombol ---------- */
+
+/* Warna dan bentuk tombol diatur oleh kelas .btn di halaman,
+   jadi di sini hanya fokus keyboard yang ditambahkan. */
+.poker-table-container :is(a, button):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Status ---------- */
+
+.error-banner {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #991b1b;
+  color: #fef2f2;
+  border: 1px solid rgba(254, 242, 242, 0.25);
+}
+
+.loading-indicator {
+  font-size: 0.9rem;
+  color: #fef08a;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 600px) {
+  .poker-table-container {
+    --card-w: 68px;
+    --card-h: 96px;
+    margin: 0.75rem;
+    padding: 1rem;
+  }
+
+  .card-row {
+    min-height: 98px;
+    gap: 0.55rem;
+  }
+
+  .playing-card {
+    border-radius: 8px;
+  }
+
+  .corner-rank {
+    font-size: 0.78rem;
+  }
+
+  .corner-suit {
+    font-size: 0.68rem;
+  }
+
+  .card-center-suit {
+    font-size: 1.85rem;
+  }
+}
+
+/* ---------- Detail tambahan ---------- */
+
+/* Garis bingkai tipis di dalam meja, seperti jahitan tepi felt */
+.poker-table-container::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(253, 230, 138, 0.18);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.table-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+}
+
+.stage-badge {
+  color: var(--gold);
+  background: rgba(253, 230, 138, 0.12);
+  border-color: rgba(253, 230, 138, 0.35);
+}
+
+/* Area kartu yang masih kosong (mis. kartu komunitas di Pre-Flop) */
+.card-row:empty::before {
+  content: "Belum ada kartu";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--card-h);
+  border: 1.5px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+}
+
+/* Kartu muncul satu per satu saat dibagikan */
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.playing-card {
+  animation: deal-in 0.35s ease-out backwards;
+}
+
+.card-row .playing-card:nth-child(2) { animation-delay: 0.07s; }
+.card-row .playing-card:nth-child(3) { animation-delay: 0.14s; }
+.card-row .playing-card:nth-child(4) { animation-delay: 0.21s; }
+.card-row .playing-card:nth-child(5) { animation-delay: 0.28s; }
+
+/* Panel hasil showdown */
+.showdown-panel h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+
+.winner-text {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.score-delta-text {
+  margin: 0 0 1rem;
+  color: #86efac;
+  font-weight: 600;
+}
+
+.winner-text:empty,
+.score-delta-text:empty {
+  display: none;
+}
+
+/* ---------- Aksesibilitas ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .playing-card {
+    transition: none;
+    animation: none;
+  }
+
+  .playing-card:hover {
+    transform: none;
+  }
+}
