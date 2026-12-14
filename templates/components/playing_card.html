@@ -1,0 +1,10 @@
+<div class="playing-card{% if suit == 'hearts' or suit == 'diamonds' or suit == '♥' or suit == '♦' %} playing-card--red{% endif %} {{ modifier_class }}" role="img" aria-label="{{ rank }} of {{ suit }}">
+    <span class="playing-card__rank">{{ rank }}</span>
+    <span class="playing-card__suit" aria-hidden="true">
+        {% if suit == "spades" or suit == "♠" %}♠
+        {% elif suit == "hearts" or suit == "♥" %}♥
+        {% elif suit == "diamonds" or suit == "♦" %}♦
+        {% elif suit == "clubs" or suit == "♣" %}♣
+        {% else %}{{ suit }}{% endif %}
+    </span>
+</div>
