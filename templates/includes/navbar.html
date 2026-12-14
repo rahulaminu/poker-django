@@ -1,4 +1,4 @@
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
     <div class="container navbar-content">
         <a class="brand" href="{% url 'dashboard:home' %}">
             POKER<span>.</span>
@@ -6,8 +6,8 @@
 
         <div class="nav-links">
             <a href="{% url 'dashboard:home' %}">Home</a>
-            <a href="#about">About Game</a>
-            <a href="#rules">Poker Rules</a>
+            <a href="{% url 'dashboard:home' %}#about">About Game</a>
+            <a href="{% url 'dashboard:home' %}#rules">Poker Rules</a>
         </div>
     </div>
 </nav>

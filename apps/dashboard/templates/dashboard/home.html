@@ -1,6 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Home | Poker Game{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/home.css' %}?v=4">
+{% endblock %}
 
 {% block content %}
 <section class="hero">
@@ -8,13 +13,11 @@
         <div class="intro-table"></div>
         <div class="intro-chip intro-chip--left">POKER</div>
         <div class="intro-chip intro-chip--right">POKER</div>
-        <div class="intro-card intro-card--left">
-            <span>A</span>
-            <span aria-hidden="true">♠</span>
+        <div class="intro-card-shell intro-card-shell--left">
+            {% include "components/playing_card.html" with rank="A" suit="♠" modifier_class="intro-card" only %}
         </div>
-        <div class="intro-card intro-card--right">
-            <span>Q</span>
-            <span aria-hidden="true">♣</span>
+        <div class="intro-card-shell intro-card-shell--right">
+            {% include "components/playing_card.html" with rank="Q" suit="♣" modifier_class="intro-card" only %}
         </div>
     </div>
 
@@ -28,12 +31,104 @@
             through a web-based poker game.
         </p>
 
-        <div class="hero-status">
-            <span class="status-dot"></span>
+        <div class="status hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
             Game system is under development
+        </div>
+
+        <div class="hero-actions" aria-label="Main actions">
+            {% include "components/button.html" with label="PLAY" button_id="play-button" dialog_id="play-dialog" modifier_class="hero-action" only %}
+            {% include "components/button.html" with label="SETTINGS" button_id="settings-button" dialog_id="settings-dialog" variant="secondary" modifier_class="hero-action" only %}
+            {% include "components/button.html" with label="TUTORIAL" button_id="tutorial-button" dialog_id="tutorial-dialog" variant="ghost" modifier_class="hero-action" only %}
         </div>
     </div>
 </section>
+
+<dialog class="app-dialog" id="play-dialog" aria-labelledby="play-dialog-title">
+    <div class="dialog-header">
+        <h2 id="play-dialog-title">Permainan segera hadir</h2>
+        {% include "components/button.html" with label="Close" close_dialog=True variant="ghost" modifier_class="dialog-close" only %}
+    </div>
+    <p>Mode Texas Hold'em melawan CPU sedang disiapkan. Permainan akan tersedia di pembaruan berikutnya.</p>
+    <div class="dialog-actions">
+        {% include "components/button.html" with label="OK" close_dialog=True only %}
+    </div>
+</dialog>
+
+<dialog class="app-dialog settings-dialog" id="settings-dialog" aria-labelledby="settings-dialog-title">
+    <div class="dialog-header">
+        <h2 id="settings-dialog-title">Pengaturan</h2>
+        {% include "components/button.html" with label="Close" close_dialog=True variant="ghost" modifier_class="dialog-close" only %}
+    </div>
+
+    <fieldset class="setting-group">
+        <legend>Pilih tema meja</legend>
+        <div class="theme-options">
+            <label class="theme-option">
+                <input type="radio" name="theme" value="classic">
+                <span class="theme-swatch theme-swatch--classic" aria-hidden="true"></span>
+                <span><strong>Classic Felt</strong><small>Emerald green and warm gold</small></span>
+            </label>
+            <label class="theme-option">
+                <input type="radio" name="theme" value="ocean">
+                <span class="theme-swatch theme-swatch--ocean" aria-hidden="true"></span>
+                <span><strong>Midnight Ocean</strong><small>Deep blue and cool cyan</small></span>
+            </label>
+            <label class="theme-option">
+                <input type="radio" name="theme" value="royal">
+                <span class="theme-swatch theme-swatch--royal" aria-hidden="true"></span>
+                <span><strong>Royal Burgundy</strong><small>Wine red and champagne gold</small></span>
+            </label>
+        </div>
+    </fieldset>
+
+    <fieldset class="setting-group">
+        <legend>Lagu latar</legend>
+        <div class="music-controls">
+            <button class="button button--secondary music-toggle" id="music-toggle" type="button" aria-pressed="true">
+                Matikan musik
+            </button>
+            <div class="music-volume-control">
+                <label for="music-volume">Volume musik <output id="music-volume-value" for="music-volume">35%</output></label>
+                <input id="music-volume" type="range" min="0" max="100" step="1" value="35">
+            </div>
+        </div>
+        <p class="theme-feedback" id="theme-feedback" role="status" aria-live="polite"></p>
+        <p class="settings-feedback" id="music-feedback" role="status" aria-live="polite">
+            Playlist default: Make It To The Morning, lalu Love Me. Browser mungkin meminta klik untuk mulai memutar.
+        </p>
+        <audio
+            id="background-music"
+            preload="none"
+            data-track-one="{% static 'audio/make-it-to-the-morning.mp3' %}"
+            data-track-two="{% static 'audio/love-me.mp3' %}"
+            data-name-one="Make It To The Morning"
+            data-name-two="Love Me">
+        </audio>
+    </fieldset>
+</dialog>
+
+<dialog class="app-dialog tutorial-dialog" id="tutorial-dialog" aria-labelledby="tutorial-dialog-title">
+    <div class="dialog-header">
+        <h2 id="tutorial-dialog-title">Tutorial Poker</h2>
+        {% include "components/button.html" with label="Close" close_dialog=True variant="ghost" modifier_class="dialog-close" only %}
+    </div>
+    <p>Texas Hold'em memakai dua kartu pribadi dan lima community cards. Susun kombinasi lima kartu terbaik.</p>
+    <h3>Urutan kombinasi tertinggi ke terendah</h3>
+    <ol class="hand-rankings">
+        <li><strong>Royal Flush</strong> — A, K, Q, J, 10 dengan suit yang sama.</li>
+        <li><strong>Straight Flush</strong> — lima rank berurutan dengan suit yang sama.</li>
+        <li><strong>Four of a Kind</strong> — empat kartu dengan rank yang sama.</li>
+        <li><strong>Full House</strong> — three of a kind dan one pair.</li>
+        <li><strong>Flush</strong> — lima kartu dengan suit yang sama.</li>
+        <li><strong>Straight</strong> — lima rank berurutan, suit berbeda boleh.</li>
+        <li><strong>Three of a Kind</strong> — tiga kartu dengan rank yang sama.</li>
+        <li><strong>Two Pair</strong> — dua pasang rank yang sama.</li>
+        <li><strong>One Pair</strong> — satu pasang rank yang sama.</li>
+        <li><strong>High Card</strong> — tidak ada kombinasi; rank tertinggi menang.</li>
+    </ol>
+    <p>Jika kombinasi sama, bandingkan rank kartu. Permainan ini dirancang tanpa taruhan.</p>
+</dialog>
 
 <section class="features container" id="about">
     <article class="feature-card">
