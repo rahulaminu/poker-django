@@ -13,8 +13,6 @@ env/
 db.sqlite3
 media/
 staticfiles/
-# Personal background music; keep local and do not commit.
-static/audio/*.mp3
 
 # Environment variables
 .env
