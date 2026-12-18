@@ -16,6 +16,7 @@ Project ini merupakan aplikasi permainan antara pemain dan CPU untuk keperluan p
 ## Main Features
 
 - User authentication
+- Login and account registration from the top-right menu
 - Texas Hold'em gameplay
 - Player vs CPU
 - Nine poker hand rankings
