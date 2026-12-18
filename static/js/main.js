@@ -30,6 +30,31 @@ document.querySelectorAll("dialog").forEach((dialog) => {
     });
 });
 
+document.querySelectorAll("[data-auth-switch]").forEach((button) => {
+    button.addEventListener("click", () => {
+        const selectedView = button.dataset.authSwitch;
+        document.querySelectorAll("[data-auth-panel]").forEach((panel) => {
+            panel.hidden = panel.dataset.authPanel !== selectedView;
+        });
+        const heading = document.getElementById("auth-dialog-title");
+        if (heading) {
+            heading.textContent = selectedView === "register" ? "Daftar akun" : "Masuk";
+        }
+    });
+});
+
+const requestedAuthView = new URLSearchParams(window.location.search).get("auth");
+if (requestedAuthView === "login" || requestedAuthView === "register") {
+    document.querySelectorAll("[data-auth-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.authPanel !== requestedAuthView;
+    });
+    const heading = document.getElementById("auth-dialog-title");
+    if (heading) {
+        heading.textContent = requestedAuthView === "register" ? "Daftar akun" : "Masuk";
+    }
+    showDialog("auth-dialog");
+}
+
 function applyTheme(theme, persist = false) {
     if (!themes.includes(theme)) {
         theme = "classic";
