@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{# PLACEHOLDER dari Hafiz agar view bisa dites. Sabil: timpa file ini dengan UI final. #}
+
+{% block title %}Detail Hasil | Poker Game{% endblock %}
+
+{% block content %}
+<section class="container">
+    <h1>Detail Hasil</h1>
+    <p>Hasil: {{ result.outcome }} ({{ result.points }} poin)</p>
+    <p>Player: {{ result.player_hand_category }}</p>
+    <p>CPU: {{ result.cpu_hand_category }}</p>
+    <p><a href="{% url 'history:list' %}">Kembali ke riwayat</a></p>
+</section>
+{% endblock %}
