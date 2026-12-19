@@ -6,25 +6,27 @@ Format kartu yang didukung (keduanya, karena kontrak final belum dikunci):
 """
 from django import template
 
+from apps.game.services.stage_service import hand_name as _hand_name
+
 register = template.Library()
 
 _FACE_RANKS = {1: "A", 11: "J", 12: "Q", 13: "K", 14: "A"}
-_RANK_NAMES = {"A": "Ace", "K": "King", "Q": "Queen", "J": "Jack"}
+_RANK_NAMES = {"A": "As", "K": "Raja", "Q": "Ratu", "J": "Ksatria"}
 _SUITS = {
-    "spades": ("♠", "Spades", "black"),
-    "hearts": ("♥", "Hearts", "red"),
-    "diamonds": ("♦", "Diamonds", "red"),
-    "clubs": ("♣", "Clubs", "black"),
+    "spades": ("♠", "Sekop", "black"),
+    "hearts": ("♥", "Hati", "red"),
+    "diamonds": ("♦", "Wajik", "red"),
+    "clubs": ("♣", "Keriting", "black"),
 }
-_UNKNOWN_SUIT = ("?", "Unknown", "black")
+_UNKNOWN_SUIT = ("?", "Tidak diketahui", "black")
 # (label, css class). Nilai `outcome` dari services.py: win / lose / tie.
 _OUTCOMES = {
-    "win": ("Player Win", "win"),
-    "player_win": ("Player Win", "win"),
-    "lose": ("CPU Win", "lose"),
-    "cpu_win": ("CPU Win", "lose"),
-    "tie": ("Draw", "draw"),
-    "draw": ("Draw", "draw"),
+    "win": ("Kamu Menang", "win"),
+    "player_win": ("Kamu Menang", "win"),
+    "lose": ("CPU Menang", "lose"),
+    "cpu_win": ("CPU Menang", "lose"),
+    "tie": ("Seri", "draw"),
+    "draw": ("Seri", "draw"),
 }
 _UNKNOWN_OUTCOME = ("-", "none")
 
@@ -52,7 +54,7 @@ def rank_label(value):
 
 @register.filter
 def rank_name(value):
-    """Untuk aria-label: A -> Ace, K -> King, 10 -> 10."""
+    """Untuk aria-label: A -> As, K -> Raja, 10 -> 10."""
     label = rank_label(value)
     return _RANK_NAMES.get(label, label)
 
@@ -75,7 +77,7 @@ def suit_color(value):
 
 @register.filter
 def outcome_label(value):
-    """win/lose/tie -> Player Win / CPU Win / Draw (PRD bagian 7 dan 8.6)."""
+    """win/lose/tie -> Kamu Menang / CPU Menang / Seri."""
     return _OUTCOMES.get(str(value).strip().lower(), _UNKNOWN_OUTCOME)[0]
 
 
@@ -83,3 +85,9 @@ def outcome_label(value):
 def outcome_class(value):
     """Nama kelas CSS: win / lose / draw."""
     return _OUTCOMES.get(str(value).strip().lower(), _UNKNOWN_OUTCOME)[1]
+
+
+@register.filter
+def hand_name(value):
+    """Nama kombinasi engine -> Bahasa Indonesia untuk tampilan."""
+    return _hand_name(str(value or ""))

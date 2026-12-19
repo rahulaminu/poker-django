@@ -1,0 +1,165 @@
+.game-app {
+    width: min(960px, calc(100% - 2rem));
+    margin-inline: auto;
+    padding-block: var(--space-8);
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.game-header h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.eyebrow {
+    margin: 0 0 var(--space-2);
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.stage-track {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+}
+
+.stage-track li {
+    flex: 1 0 auto;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: 0.8125rem;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.stage-track li.is-done {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.stage-track li.is-current {
+    background: var(--color-accent);
+    color: #07140f;
+    font-weight: 700;
+}
+
+.table {
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--space-4);
+    border: 0.75rem solid var(--table-edge);
+    border-radius: 50% / 12%;
+    background: var(--table-felt);
+    box-shadow: inset 0 0 0 2px var(--table-highlight), 0 1rem 2.5rem rgb(0 0 0 / 35%);
+}
+
+.seat,
+.board {
+    text-align: center;
+}
+
+.seat__title,
+.board__label {
+    margin: 0 0 var(--space-3);
+    color: var(--color-text);
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.seat__hand {
+    min-height: 1.5rem;
+    margin: var(--space-3) 0 0;
+    color: var(--color-highlight, var(--table-highlight));
+    font-weight: 700;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 6.25rem;
+}
+
+.playing-card--back {
+    background: repeating-linear-gradient(
+        45deg,
+        var(--color-surface-raised),
+        var(--color-surface-raised) 0.5rem,
+        var(--color-surface) 0.5rem,
+        var(--color-surface) 1rem
+    );
+    border-color: var(--table-highlight);
+}
+
+.card-slot {
+    width: 4.5rem;
+    min-height: 6.25rem;
+    border: 2px dashed rgb(255 255 255 / 25%);
+    border-radius: var(--radius-medium);
+}
+
+.result {
+    margin-top: var(--space-6);
+    padding: var(--space-4) var(--space-6);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface-raised);
+    text-align: center;
+}
+
+.result__title {
+    margin: 0 0 var(--space-2);
+    color: var(--color-accent);
+}
+
+.result__detail {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+.game-error {
+    margin: var(--space-4) 0 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+}
+
+@media (max-width: 600px) {
+    .table {
+        padding: var(--space-6) var(--space-2);
+        border-width: 0.5rem;
+    }
+
+    .playing-card,
+    .card-slot {
+        width: 3.75rem;
+        min-height: 5rem;
+    }
+}

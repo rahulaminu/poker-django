@@ -39,12 +39,31 @@ BURN_COUNT: dict[str, int] = {
 }
 
 STAGE_LABELS: dict[str, str] = {
-    "pre_flop": "Pre-Flop",
+    "pre_flop": "Pra-Flop",
     "flop": "Flop",
     "turn": "Turn",
     "river": "River",
-    "showdown": "Showdown",
+    "showdown": "Pertunjukan",
 }
+
+# Nama kategori engine (Inggris) -> nama tampilan Bahasa Indonesia.
+HAND_NAMES: dict[str, str] = {
+    "High Card": "Kartu Tinggi",
+    "One Pair": "Satu Pasangan",
+    "Two Pair": "Dua Pasangan",
+    "Three of a Kind": "Tiga Serupa",
+    "Straight": "Lurus",
+    "Flush": "Siraman",
+    "Full House": "Rumah Penuh",
+    "Four of a Kind": "Empat Serupa",
+    "Straight Flush": "Lurus Siraman",
+    "Royal Flush": "Siraman Kerajaan",
+}
+
+
+def hand_name(name: str) -> str:
+    """Terjemahkan nama kombinasi untuk tampilan client."""
+    return HAND_NAMES.get(name, name)
 
 
 def next_stage(stage: str) -> str | None:

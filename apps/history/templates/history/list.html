@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static history_extras %}
 
-{% block title %}Game History | Poker Django{% endblock %}
+{% block title %}Riwayat Permainan | Poker Django{% endblock %}
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/history.css' %}">
@@ -11,15 +11,15 @@
 {% url 'dashboard:home' as dashboard_url %}
 <section class="hx">
     <header class="hx-head">
-        <h1>Game History</h1>
-        <p class="hx-lead">Your completed games against the CPU.</p>
+        <h1>Riwayat Permainan</h1>
+        <p class="hx-lead">Permainanmu yang telah selesai melawan CPU.</p>
     </header>
 
     <dl class="hx-stats">
-        <div class="hx-stat"><dt>Total Games</dt><dd>{{ stats.total_games }}</dd></div>
-        <div class="hx-stat"><dt>Wins</dt><dd>{{ stats.wins }}</dd></div>
-        <div class="hx-stat"><dt>Losses</dt><dd>{{ stats.losses }}</dd></div>
-        <div class="hx-stat"><dt>Draws</dt><dd>{{ stats.ties }}</dd></div>
+        <div class="hx-stat"><dt>Total Permainan</dt><dd>{{ stats.total_games }}</dd></div>
+        <div class="hx-stat"><dt>Menang</dt><dd>{{ stats.wins }}</dd></div>
+        <div class="hx-stat"><dt>Kalah</dt><dd>{{ stats.losses }}</dd></div>
+        <div class="hx-stat"><dt>Seri</dt><dd>{{ stats.ties }}</dd></div>
     </dl>
 
     {% if has_history %}
@@ -28,43 +28,43 @@
         <li class="hx-game">
             <div class="hx-game__when">
                 <time datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:"M j, Y, H:i" }}</time>
-                <span>Completed</span>
+                <span>Selesai</span>
             </div>
             <div class="hx-game__main">
                 <span class="hx-badge hx-badge--{{ item.outcome|outcome_class }}">{{ item.outcome|outcome_label }}</span>
                 <span class="hx-game__hands">
-                    <span>You: <strong>{{ item.player_hand_category|default:"-" }}</strong></span>
-                    <span>CPU: <strong>{{ item.cpu_hand_category|default:"-" }}</strong></span>
+                    <span>Kamu: <strong>{{ item.player_hand_category|hand_name|default:"-" }}</strong></span>
+                    <span>CPU: <strong>{{ item.cpu_hand_category|hand_name|default:"-" }}</strong></span>
                 </span>
             </div>
-            <a class="hx-game__view" href="{% url 'history:detail' item.pk %}">View Details<span class="hx-sr"> for the game on {{ item.created_at|date:"M j, Y, H:i" }}</span></a>
+            <a class="hx-game__view" href="{% url 'history:detail' item.pk %}">Lihat Detail<span class="hx-sr"> untuk permainan pada {{ item.created_at|date:"M j, Y, H:i" }}</span></a>
         </li>
         {% endfor %}
     </ol>
 
     {% if page_obj.has_other_pages %}
-    <nav class="hx-pager" aria-label="History pages">
+    <nav class="hx-pager" aria-label="Halaman riwayat">
         {% if page_obj.has_previous %}
-        <a href="?page={{ page_obj.previous_page_number }}" rel="prev">Previous</a>
+        <a href="?page={{ page_obj.previous_page_number }}" rel="prev">Sebelumnya</a>
         {% else %}
-        <span aria-disabled="true">Previous</span>
+        <span aria-disabled="true">Sebelumnya</span>
         {% endif %}
-        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        <span>Halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}</span>
         {% if page_obj.has_next %}
-        <a href="?page={{ page_obj.next_page_number }}" rel="next">Next</a>
+        <a href="?page={{ page_obj.next_page_number }}" rel="next">Berikutnya</a>
         {% else %}
-        <span aria-disabled="true">Next</span>
+        <span aria-disabled="true">Berikutnya</span>
         {% endif %}
     </nav>
     {% endif %}
 
     {% else %}
     <div class="hx-empty">
-        <h2>Your table is waiting.</h2>
-        <p>Start your first game. Finished games will appear here.</p>
+        <h2>Mejamu menunggu.</h2>
+        <p>Mulai permainan pertamamu. Permainan yang selesai akan muncul di sini.</p>
         <p class="hx-actions">
-            <a class="hx-btn hx-btn--primary" href="{{ dashboard_url|default:'/' }}">Go to Dashboard</a>
-            <a class="hx-btn hx-btn--secondary" href="{% url 'history:tutorial' %}">Learn the Rules</a>
+            <a class="hx-btn hx-btn--primary" href="{{ dashboard_url|default:'/' }}">Ke Beranda</a>
+            <a class="hx-btn hx-btn--secondary" href="{% url 'history:tutorial' %}">Pelajari Aturan</a>
         </p>
     </div>
     {% endif %}

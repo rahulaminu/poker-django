@@ -74,7 +74,7 @@ function applyTheme(theme, persist = false) {
         } catch (error) {
             console.error("Could not save the selected poker theme.", error);
             if (themeFeedback) {
-                themeFeedback.textContent = "Tema diterapkan, tetapi tidak dapat disimpan di browser ini.";
+                themeFeedback.textContent = "Tema diterapkan, tetapi tidak dapat disimpan di peramban ini.";
             }
         }
     }
@@ -89,7 +89,7 @@ try {
 } catch (error) {
     console.error("Could not read the saved poker theme.", error);
     if (themeFeedback) {
-        themeFeedback.textContent = "Pengaturan tema tidak tersedia di browser ini.";
+        themeFeedback.textContent = "Pengaturan tema tidak tersedia di peramban ini.";
     }
 }
 applyTheme(savedTheme);
@@ -110,17 +110,13 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
         },
     ];
     let currentTrackIndex = 0;
-    let musicMuted = false;
+    let musicMuted = true;
     let playbackStarted = false;
 
     function updateMusicToggle() {
         musicPlayer.muted = musicMuted;
-        musicToggle.setAttribute("aria-pressed", String(musicMuted));
-        if (!playbackStarted) {
-            musicToggle.textContent = "Mulai musik";
-        } else {
-            musicToggle.textContent = musicMuted ? "Nyalakan suara" : "Matikan suara";
-        }
+        musicToggle.setAttribute("aria-pressed", String(!musicMuted));
+        musicToggle.textContent = musicMuted ? "Nyalakan musik" : "Matikan suara";
     }
 
     async function playCurrentTrack() {
@@ -133,7 +129,7 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
         if (!track || !track.src) {
             playbackStarted = false;
             updateMusicToggle();
-            musicFeedback.textContent = "Playlist musik belum tersedia.";
+            musicFeedback.textContent = "Daftar putar musik belum tersedia.";
             return;
         }
 
@@ -147,11 +143,11 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
             playbackStarted = false;
             updateMusicToggle();
             if (error.name === "NotAllowedError") {
-                musicFeedback.textContent = "Browser memblokir putar otomatis. Tekan Mulai musik untuk mulai.";
+                musicFeedback.textContent = "Peramban memblokir putar otomatis. Tekan Nyalakan musik untuk mulai.";
                 return;
             }
             console.error("Could not play the default background track.", error);
-            musicFeedback.textContent = "Musik tidak dapat diputar. Periksa file audio lokal.";
+            musicFeedback.textContent = "Musik tidak dapat diputar. Periksa berkas audio lokal.";
         }
     }
 
@@ -189,7 +185,7 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
     musicPlayer.addEventListener("error", () => {
         playbackStarted = false;
         updateMusicToggle();
-        musicFeedback.textContent = "File playlist lokal tidak ditemukan atau formatnya tidak didukung.";
+        musicFeedback.textContent = "Berkas daftar putar lokal tidak ditemukan atau formatnya tidak didukung.";
     });
 
     updateMusicToggle();

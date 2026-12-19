@@ -31,6 +31,14 @@ Project ini merupakan aplikasi permainan antara pemain dan CPU untuk keperluan p
 - Pemenang ditentukan berdasarkan kombinasi lima kartu terbaik.
 - Tidak menggunakan sistem taruhan.
 
+## Cara bermain
+
+1. Daftar/masuk lewat tombol **Masuk** di kanan atas.
+2. Klik **PLAY** (atau menu **Play**) untuk membuka meja.
+3. Sesi baru dibuat otomatis; kartu Kamu dan community cards muncul sesuai tahap.
+4. Klik **Lanjut** untuk Pre-Flop → Flop → Turn → River → Showdown.
+5. Pada Showdown, kartu CPU dan pemenang ditampilkan. Riwayat tersedia di menu **History**.
+
 
 ## Installation
 

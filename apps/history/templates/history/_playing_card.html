@@ -1,5 +1,5 @@
 {% load history_extras %}{# One card. Usage: {% include "history/_playing_card.html" with card=card %} #}
-<span class="hx-card hx-card--{{ card.suit|suit_color }}" role="img" aria-label="{{ card.rank|rank_name }} of {{ card.suit|suit_name }}">
+<span class="hx-card hx-card--{{ card.suit|suit_color }}" role="img" aria-label="{{ card.rank|rank_name }} dari {{ card.suit|suit_name }}">
     <span class="hx-card__rank" aria-hidden="true">{{ card.rank|rank_label }}</span>
     <span class="hx-card__suit" aria-hidden="true">{{ card.suit|suit_symbol }}</span>
 </span>

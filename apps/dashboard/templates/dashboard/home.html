@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Home | Poker Game{% endblock %}
+{% block title %}Beranda | Poker Django{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/pages/home.css' %}?v=4">
 {% endblock %}
 
 {% block content %}
+{% url 'game:game-page' as play_url %}
 <section class="hero">
     <div class="poker-intro" aria-hidden="true">
         <div class="intro-table"></div>
@@ -22,43 +23,31 @@
     </div>
 
     <div class="container">
-        <p class="eyebrow">POKER DJANGO PROJECT</p>
+        <p class="eyebrow">PROYEK POKER DJANGO</p>
 
-        <h1>Welcome to <span>Poker Game</span></h1>
+        <h1>Selamat datang di <span>Poker Django</span></h1>
 
         <p class="hero-description">
-            Learn poker, understand the rules, and test your strategy
-            through a web-based poker game.
+            Pelajari poker, pahami aturannya, dan uji strategimu lewat permainan poker berbasis web.
         </p>
 
-        <div class="status hero-status">
+        <div class="status status--success hero-status">
             <span class="status-dot" aria-hidden="true"></span>
-            Game system is under development
+            Permainan siap dimainkan
         </div>
 
-        <div class="hero-actions" aria-label="Main actions">
-            {% include "components/button.html" with label="PLAY" button_id="play-button" dialog_id="play-dialog" modifier_class="hero-action" only %}
-            {% include "components/button.html" with label="SETTINGS" button_id="settings-button" dialog_id="settings-dialog" variant="secondary" modifier_class="hero-action" only %}
-            {% include "components/button.html" with label="TUTORIAL" button_id="tutorial-button" dialog_id="tutorial-dialog" variant="ghost" modifier_class="hero-action" only %}
+        <div class="hero-actions" aria-label="Aksi utama">
+            {% include "components/button.html" with label="MAIN" href=play_url modifier_class="hero-action" only %}
+            {% include "components/button.html" with label="PENGATURAN" button_id="settings-button" dialog_id="settings-dialog" variant="secondary" modifier_class="hero-action" only %}
+            {% include "components/button.html" with label="PANDUAN" button_id="tutorial-button" dialog_id="tutorial-dialog" variant="ghost" modifier_class="hero-action" only %}
         </div>
     </div>
 </section>
 
-<dialog class="app-dialog" id="play-dialog" aria-labelledby="play-dialog-title">
-    <div class="dialog-header">
-        <h2 id="play-dialog-title">Permainan segera hadir</h2>
-        {% include "components/button.html" with label="Close" close_dialog=True variant="ghost" modifier_class="dialog-close" only %}
-    </div>
-    <p>Mode Texas Hold'em melawan CPU sedang disiapkan. Permainan akan tersedia di pembaruan berikutnya.</p>
-    <div class="dialog-actions">
-        {% include "components/button.html" with label="OK" close_dialog=True only %}
-    </div>
-</dialog>
-
 <dialog class="app-dialog settings-dialog" id="settings-dialog" aria-labelledby="settings-dialog-title">
     <div class="dialog-header">
         <h2 id="settings-dialog-title">Pengaturan</h2>
-        {% include "components/button.html" with label="Close" close_dialog=True variant="ghost" modifier_class="dialog-close" only %}
+        {% include "components/button.html" with label="Tutup" close_dialog=True variant="ghost" modifier_class="dialog-close" only %}
     </div>
 
     <fieldset class="setting-group">
@@ -67,17 +56,17 @@
             <label class="theme-option">
                 <input type="radio" name="theme" value="classic">
                 <span class="theme-swatch theme-swatch--classic" aria-hidden="true"></span>
-                <span><strong>Classic Felt</strong><small>Emerald green and warm gold</small></span>
+                <span><strong>Klasik</strong><small>Hijau zamrud dan emas hangat</small></span>
             </label>
             <label class="theme-option">
                 <input type="radio" name="theme" value="ocean">
                 <span class="theme-swatch theme-swatch--ocean" aria-hidden="true"></span>
-                <span><strong>Midnight Ocean</strong><small>Deep blue and cool cyan</small></span>
+                <span><strong>Samudra Malam</strong><small>Biru tua dan sian sejuk</small></span>
             </label>
             <label class="theme-option">
                 <input type="radio" name="theme" value="royal">
                 <span class="theme-swatch theme-swatch--royal" aria-hidden="true"></span>
-                <span><strong>Royal Burgundy</strong><small>Wine red and champagne gold</small></span>
+                <span><strong>Merah Kerajaan</strong><small>Merah anggur dan emas muda</small></span>
             </label>
         </div>
     </fieldset>
@@ -85,8 +74,8 @@
     <fieldset class="setting-group">
         <legend>Lagu latar</legend>
         <div class="music-controls">
-            <button class="button button--secondary music-toggle" id="music-toggle" type="button" aria-pressed="true">
-                Matikan musik
+            <button class="button button--secondary music-toggle" id="music-toggle" type="button" aria-pressed="false">
+                Nyalakan musik
             </button>
             <div class="music-volume-control">
                 <label for="music-volume">Volume musik <output id="music-volume-value" for="music-volume">35%</output></label>
@@ -95,11 +84,12 @@
         </div>
         <p class="theme-feedback" id="theme-feedback" role="status" aria-live="polite"></p>
         <p class="settings-feedback" id="music-feedback" role="status" aria-live="polite">
-            Playlist default: Make It To The Morning, lalu Love Me. Browser mungkin meminta klik untuk mulai memutar.
+            Daftar putar bawaan: Make It To The Morning, lalu Love Me. Peramban mungkin meminta klik untuk mulai memutar.
         </p>
         <audio
             id="background-music"
             preload="none"
+            muted
             data-track-one="{% static 'audio/make-it-to-the-morning.mp3' %}"
             data-track-two="{% static 'audio/love-me.mp3' %}"
             data-name-one="Make It To The Morning"
@@ -110,46 +100,46 @@
 
 <dialog class="app-dialog tutorial-dialog" id="tutorial-dialog" aria-labelledby="tutorial-dialog-title">
     <div class="dialog-header">
-        <h2 id="tutorial-dialog-title">Tutorial Poker</h2>
-        {% include "components/button.html" with label="Close" close_dialog=True variant="ghost" modifier_class="dialog-close" only %}
+        <h2 id="tutorial-dialog-title">Panduan Poker</h2>
+        {% include "components/button.html" with label="Tutup" close_dialog=True variant="ghost" modifier_class="dialog-close" only %}
     </div>
-    <p>Texas Hold'em memakai dua kartu pribadi dan lima community cards. Susun kombinasi lima kartu terbaik.</p>
-    <h3>Urutan kombinasi tertinggi ke terendah</h3>
+    <p>Texas Hold'em memakai dua kartu pribadi dan lima kartu bersama. Susun kombinasi lima kartu terbaik.</p>
+    <h3>Urutan kombinasi dari tertinggi ke terendah</h3>
     <ol class="hand-rankings">
-        <li><strong>Straight Flush</strong> — lima rank berurutan dengan suit yang sama (termasuk Royal Flush, A high).</li>
-        <li><strong>Four of a Kind</strong> — empat kartu dengan rank yang sama.</li>
-        <li><strong>Full House</strong> — three of a kind dan one pair.</li>
-        <li><strong>Flush</strong> — lima kartu dengan suit yang sama.</li>
-        <li><strong>Straight</strong> — lima rank berurutan, suit berbeda boleh.</li>
-        <li><strong>Three of a Kind</strong> — tiga kartu dengan rank yang sama.</li>
-        <li><strong>Two Pair</strong> — dua pasang rank yang sama.</li>
-        <li><strong>One Pair</strong> — satu pasang rank yang sama.</li>
-        <li><strong>High Card</strong> — tidak ada kombinasi; rank tertinggi menang.</li>
+        <li><strong>Lurus Siraman</strong> — lima rank berurutan dengan suit yang sama (termasuk Siraman Kerajaan, As tertinggi).</li>
+        <li><strong>Empat Serupa</strong> — empat kartu dengan rank yang sama.</li>
+        <li><strong>Rumah Penuh</strong> — tiga serupa dan satu pasangan.</li>
+        <li><strong>Siraman</strong> — lima kartu dengan suit yang sama, rank tidak harus berurutan.</li>
+        <li><strong>Lurus</strong> — lima rank berurutan, suit berbeda boleh.</li>
+        <li><strong>Tiga Serupa</strong> — tiga kartu dengan rank yang sama.</li>
+        <li><strong>Dua Pasangan</strong> — dua pasang rank yang sama.</li>
+        <li><strong>Satu Pasangan</strong> — satu pasang rank yang sama.</li>
+        <li><strong>Kartu Tinggi</strong> — tidak ada kombinasi; rank tertinggi menang.</li>
     </ol>
     <p>Jika kombinasi sama, bandingkan rank kartu. Permainan ini dirancang tanpa taruhan.</p>
 </dialog>
 
 <section class="features container" id="about">
     <article class="feature-card">
-        <h2>Learn Poker</h2>
+        <h2>Belajar Poker</h2>
         <p>Pelajari sembilan kombinasi kartu poker.</p>
     </article>
 
     <article class="feature-card">
-        <h2>Play Against CPU</h2>
+        <h2>Lawan CPU</h2>
         <p>Hadapi komputer dalam permainan Texas Hold'em.</p>
     </article>
 
     <article class="feature-card">
-        <h2>Game History</h2>
-        <p>Lihat hasil dan riwayat permainan Kamu.</p>
+        <h2>Riwayat Permainan</h2>
+        <p>Lihat hasil dan riwayat permainanmu.</p>
     </article>
 </section>
 
 <section class="rules container" id="rules">
-    <h2>About the Game</h2>
+    <h2>Tentang Permainan</h2>
     <p>
-        Project ini menggunakan aturan Texas Hold'em tanpa sistem taruhan.
+        Proyek ini menggunakan aturan Texas Hold'em tanpa sistem taruhan.
         Pemain dan CPU akan membandingkan kombinasi lima kartu terbaik
         untuk menentukan pemenang.
     </p>

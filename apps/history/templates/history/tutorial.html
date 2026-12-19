@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Poker Rules | Poker Django{% endblock %}
+{% block title %}Aturan Poker | Poker Django{% endblock %}
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/history.css' %}">
@@ -12,24 +12,24 @@
 {% url 'accounts:register' as register_url %}{% if not register_url %}{% url 'register' as register_url %}{% endif %}
 <section class="hx">
     <header class="hx-head">
-        <h1>Poker Rules</h1>
-        <p class="hx-lead">Learn how a round of Texas Hold'em works and how the nine hand rankings compare. This is an educational game: there is no wagering.</p>
+        <h1>Aturan Poker</h1>
+        <p class="hx-lead">Pelajari cara kerja satu ronde Texas Hold'em dan cara membandingkan sembilan kombinasi kartu. Ini permainan untuk pembelajaran, bukan permainan uang.</p>
     </header>
 
     <section class="hx-section" aria-labelledby="hx-basics-title">
-        <h2 id="hx-basics-title">The Basics</h2>
+        <h2 id="hx-basics-title">Dasar Permainan</h2>
         <ul class="hx-basics">
             {% for line in basics %}<li>{{ line }}</li>{% endfor %}
         </ul>
     </section>
 
     <section class="hx-section" aria-labelledby="hx-stages-title">
-        <h2 id="hx-stages-title">How a Round Works</h2>
+        <h2 id="hx-stages-title">Alur Satu Ronde</h2>
         <ol class="hx-stages">
             {% for stage in stages %}
             <li class="hx-stage">
                 <h3>{{ stage.name }}</h3>
-                <p class="hx-stage__count">{{ stage.community }} community card{{ stage.community|pluralize }}</p>
+                <p class="hx-stage__count">{{ stage.community }} kartu bersama</p>
                 <p>{{ stage.text }}</p>
             </li>
             {% endfor %}
@@ -37,18 +37,18 @@
     </section>
 
     <section class="hx-section" aria-labelledby="hx-ranks-title">
-        <h2 id="hx-ranks-title">Hand Rankings</h2>
-        <p class="hx-muted">From weakest (1) to strongest (9). A higher category always beats a lower one.</p>
+        <h2 id="hx-ranks-title">Urutan Kombinasi</h2>
+        <p class="hx-muted">Dari terlemah (1) hingga terkuat (9). Kategori lebih tinggi selalu mengalahkan kategori lebih rendah.</p>
         <ol class="hx-ladder">
             {% for category in categories %}
             <li class="hx-rung">
-                <p class="hx-rung__rank"><span class="hx-sr">Rank </span>{{ category.rank }}<span class="hx-sr"> of 9</span></p>
+                <p class="hx-rung__rank"><span class="hx-sr">Peringkat </span>{{ category.rank }}<span class="hx-sr"> dari 9</span></p>
                 <div class="hx-rung__body">
                     <h3>{{ category.name }}</h3>
                     <p>{{ category.description }}</p>
-                    <p class="hx-rung__tie"><strong>If tied:</strong> {{ category.tiebreak }}</p>
+                    <p class="hx-rung__tie"><strong>Jika seri:</strong> {{ category.tiebreak }}</p>
                 </div>
-                <ul class="hx-cards hx-cards--hand" aria-label="Example of {{ category.name }}">
+                <ul class="hx-cards hx-cards--hand" aria-label="Contoh {{ category.name }}">
                     {% for card in category.cards %}<li>{% include "history/_playing_card.html" %}</li>{% endfor %}
                 </ul>
             </li>
@@ -57,30 +57,30 @@
     </section>
 
     <section class="hx-section" aria-labelledby="hx-special-title">
-        <h2 id="hx-special-title">Good to Know</h2>
+        <h2 id="hx-special-title">Yang Perlu Diketahui</h2>
         <div class="hx-notes">
             <aside class="hx-note" aria-labelledby="hx-acelow-title">
-                <h3 id="hx-acelow-title">Ace-low Straight</h3>
-                <p>A-2-3-4-5 counts as a straight, and its highest card is the 5.</p>
-                <ul class="hx-cards hx-cards--hand" aria-label="Example of an Ace-low Straight">
+                <h3 id="hx-acelow-title">Lurus Rendah As</h3>
+                <p>A-2-3-4-5 dihitung sebagai lurus, dan kartu tertingginya adalah 5.</p>
+                <ul class="hx-cards hx-cards--hand" aria-label="Contoh Lurus Rendah As">
                     {% for card in ace_low_cards %}<li>{% include "history/_playing_card.html" %}</li>{% endfor %}
                 </ul>
             </aside>
             <aside class="hx-note" aria-labelledby="hx-royal-title">
-                <h3 id="hx-royal-title">Royal Flush</h3>
-                <p>10-J-Q-K-A of the same suit. It is the highest Straight Flush, not a tenth category.</p>
-                <ul class="hx-cards hx-cards--hand" aria-label="Example of a Royal Flush">
+                <h3 id="hx-royal-title">Siraman Kerajaan</h3>
+                <p>10-J-Q-K-A dengan suit yang sama. Ini adalah Lurus Siraman tertinggi, bukan kategori kesepuluh.</p>
+                <ul class="hx-cards hx-cards--hand" aria-label="Contoh Siraman Kerajaan">
                     {% for card in royal_flush_cards %}<li>{% include "history/_playing_card.html" %}</li>{% endfor %}
                 </ul>
             </aside>
         </div>
-        <p class="hx-muted hx-rules-foot">Suits never break a tie. If every comparison value is equal, the game is a Draw.</p>
+        <p class="hx-muted hx-rules-foot">Suit tidak pernah dipakai untuk memecahkan seri. Jika semua nilai pembanding sama, hasilnya Seri.</p>
     </section>
 
     <section class="hx-cta" aria-labelledby="hx-cta-title">
-        <h2 id="hx-cta-title">Ready to play?</h2>
+        <h2 id="hx-cta-title">Siap bermain?</h2>
         <p class="hx-actions">
-            <a class="hx-btn hx-btn--primary" href="{% if user.is_authenticated %}{{ dashboard_url|default:'/' }}{% else %}{{ register_url|default:'/accounts/register/' }}{% endif %}">Start Playing</a>
+            <a class="hx-btn hx-btn--primary" href="{% if user.is_authenticated %}{{ dashboard_url|default:'/' }}{% else %}{{ register_url|default:'/accounts/register/' }}{% endif %}">Mulai Bermain</a>
         </p>
     </section>
 </section>

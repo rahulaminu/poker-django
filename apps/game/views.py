@@ -14,7 +14,9 @@ import json
 import logging
 from functools import wraps
 
+from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
+from django.shortcuts import render
 from django.views.decorators.http import require_GET, require_POST
 
 from .services import (
@@ -39,7 +41,7 @@ def api_login_required(view):
                 {
                     "error": {
                         "code": "AUTHENTICATION_REQUIRED",
-                        "message": "Authentication required.",
+                        "message": "Silakan masuk untuk melanjutkan.",
                         "details": {},
                     }
                 },
@@ -60,7 +62,7 @@ def _unexpected_response(exc: Exception) -> JsonResponse:
         {
             "error": {
                 "code": "INTERNAL_ERROR",
-                "message": "Unexpected server error.",
+                "message": "Terjadi kesalahan server yang tidak terduga.",
                 "details": {},
             }
         },
@@ -76,11 +78,11 @@ def _read_json_body(request) -> dict:
         try:
             data = json.loads(request.body.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise GameValidationError("Body harus JSON yang valid.") from exc
+            raise GameValidationError("Isi request harus JSON yang valid.") from exc
     else:
         data = request.POST.dict()
     if not isinstance(data, dict):
-        raise GameValidationError("Body JSON harus berupa objek.")
+        raise GameValidationError("Isi JSON harus berupa objek.")
     return data
 
 
@@ -95,6 +97,12 @@ def new_game(request):
         return _error_response(exc)
     except Exception as exc:  # pragma: no cover - jalur darurat
         return _unexpected_response(exc)
+
+
+@login_required
+def game_page(request):
+    """Halaman meja poker. State diambil frontend dari endpoint JSON."""
+    return render(request, "game/table.html")
 
 
 @api_login_required

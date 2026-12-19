@@ -25,5 +25,5 @@ class RegisterForm(UserCreationForm):
         if self.instance.pk:
             queryset = queryset.exclude(pk=self.instance.pk)
         if queryset.exists():
-            raise forms.ValidationError("Username sudah dipakai.")
+            raise forms.ValidationError("Nama pengguna sudah dipakai.")
         return username

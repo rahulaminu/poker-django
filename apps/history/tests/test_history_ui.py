@@ -12,8 +12,8 @@ User = get_user_model()
 PASSWORD = "KataSandiKuat123!"
 
 CATEGORY_ORDER = [
-    "High Card", "One Pair", "Two Pair", "Three of a Kind", "Straight",
-    "Flush", "Full House", "Four of a Kind", "Straight Flush",
+    "Kartu Tinggi", "Satu Pasangan", "Dua Pasangan", "Tiga Serupa", "Lurus",
+    "Siraman", "Rumah Penuh", "Empat Serupa", "Lurus Siraman",
 ]
 # Tidak boleh ada elemen taruhan/uang (PRD bagian 1 dan 5). Poin juga tidak
 # ditampilkan di MVP (PRD bagian 7).
@@ -64,9 +64,9 @@ class FilterTests(TestCase):
         self.assertEqual(self.render("{{ v|suit_color }}", v="clubs"), "black")
 
     def test_outcome_labels_follow_prd(self):
-        self.assertEqual(self.render("{{ v|outcome_label }}", v="win"), "Player Win")
-        self.assertEqual(self.render("{{ v|outcome_label }}", v="lose"), "CPU Win")
-        self.assertEqual(self.render("{{ v|outcome_label }}", v="tie"), "Draw")
+        self.assertEqual(self.render("{{ v|outcome_label }}", v="win"), "Kamu Menang")
+        self.assertEqual(self.render("{{ v|outcome_label }}", v="lose"), "CPU Menang")
+        self.assertEqual(self.render("{{ v|outcome_label }}", v="tie"), "Seri")
 
 
 class PokerRulesPageTests(TestCase):
@@ -93,14 +93,14 @@ class PokerRulesPageTests(TestCase):
             self.assertTrue(c["tiebreak"], c["name"])
 
     def test_special_rules_and_cta(self):
-        self.assertContains(self.resp, "Ace-low Straight")
-        self.assertContains(self.resp, "Royal Flush")
-        self.assertContains(self.resp, "Start Playing")
+        self.assertContains(self.resp, "Lurus Rendah As")
+        self.assertContains(self.resp, "Siraman Kerajaan")
+        self.assertContains(self.resp, "Mulai Bermain")
         # Tamu tidak diarahkan langsung ke Dashboard (PRD bagian 17).
         dashboard = reverse("dashboard:home")
         self.assertNotRegex(
             self.resp.content.decode(),
-            r'href="%s"[^>]*>\s*Start Playing' % dashboard,
+            r'href="%s"[^>]*>\s*Mulai Bermain' % dashboard,
         )
 
     def test_logged_in_cta_goes_to_dashboard(self):
@@ -109,7 +109,7 @@ class PokerRulesPageTests(TestCase):
         resp = self.client.get(reverse("history:tutorial"))
         self.assertRegex(
             resp.content.decode(),
-            r'href="%s"[^>]*>\s*Start Playing' % reverse("dashboard:home"),
+            r'href="%s"[^>]*>\s*Mulai Bermain' % reverse("dashboard:home"),
         )
 
     def test_no_betting_or_points(self):
@@ -123,30 +123,30 @@ class HistoryPagesTests(TestCase):
 
     def test_empty_state(self):
         resp = self.client.get(reverse("history:list"))
-        self.assertContains(resp, "Your table is waiting.")
+        self.assertContains(resp, "Mejamu menunggu.")
 
     def test_list_shows_results_stats_and_no_points(self):
         make_finished(self.user, "player")
         make_finished(self.user, "cpu")
         make_finished(self.user, "draw")
         resp = self.client.get(reverse("history:list"))
-        for text in ("Player Win", "CPU Win", "Draw", "Straight Flush", "High Card",
-                     "Total Games", "Wins", "Losses", "Draws", "View Details", "Completed"):
+        for text in ("Kamu Menang", "CPU Menang", "Seri", "Lurus Siraman", "Kartu Tinggi",
+                     "Total Permainan", "Menang", "Kalah", "Lihat Detail", "Selesai"):
             self.assertContains(resp, text)
-        self.assertNotContains(resp, "Your table is waiting.")
+        self.assertNotContains(resp, "Mejamu menunggu.")
         self.assertNotRegex(resp.content.decode(), FORBIDDEN)
 
     def test_detail_prd_card_format(self):
         game = make_finished(self.user, "player")
         resp = self.client.get(reverse("history:detail", args=[game.pk]))
-        for text in ("Community Cards", "Hole Cards", "Best Five Cards", "Winner",
-                     "Player Win", "Back to History", "Back to Dashboard", "♠",
-                     'aria-label="Ace of Spades"'):
+        for text in ("Kartu Bersama", "Kartu Pribadi", "Lima Kartu Terbaik", "Pemenang",
+                     "Kamu Menang", "Kembali ke Riwayat", "Kembali ke Beranda", "♠",
+                     'aria-label="As dari Sekop"'):
             self.assertContains(resp, text)
         self.assertNotRegex(resp.content.decode(), FORBIDDEN)
 
     def test_detail_engine_card_format(self):
         game = make_finished(self.user, "cpu", legacy_cards=True)
         resp = self.client.get(reverse("history:detail", args=[game.pk]))
-        self.assertContains(resp, 'aria-label="Ace of Spades"')
-        self.assertContains(resp, "CPU Win")
+        self.assertContains(resp, 'aria-label="As dari Sekop"')
+        self.assertContains(resp, "CPU Menang")
