@@ -1,14 +1,77 @@
 {% extends "base.html" %}
-{# PLACEHOLDER dari Hafiz agar view bisa dites. Sabil: timpa file ini dengan UI final. #}
+{% load static history_extras %}
 
-{% block title %}Detail Hasil | Poker Game{% endblock %}
+{% block title %}Game Details | Poker Django{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/history.css' %}">
+{% endblock %}
 
 {% block content %}
-<section class="container">
-    <h1>Detail Hasil</h1>
-    <p>Hasil: {{ result.outcome }} ({{ result.points }} poin)</p>
-    <p>Player: {{ result.player_hand_category }}</p>
-    <p>CPU: {{ result.cpu_hand_category }}</p>
-    <p><a href="{% url 'history:list' %}">Kembali ke riwayat</a></p>
+{% url 'dashboard:home' as dashboard_url %}
+<section class="hx">
+    <header class="hx-banner hx-banner--{{ result.outcome|outcome_class }}">
+        <h1 class="hx-banner__label"><span class="hx-sr">Result: </span>{{ result.outcome|outcome_label }}</h1>
+        <p class="hx-banner__meta">
+            Played on <time datetime="{{ result.created_at|date:'c' }}">{{ result.created_at|date:"M j, Y, H:i" }}</time>
+            <span class="hx-banner__status">Completed</span>
+        </p>
+    </header>
+
+    <section class="hx-block" aria-labelledby="hx-community-title">
+        <h2 id="hx-community-title">Community Cards</h2>
+        {% if result.community_cards %}
+        <ul class="hx-cards">
+            {% for card in result.community_cards %}<li>{% include "history/_playing_card.html" %}</li>{% endfor %}
+        </ul>
+        {% else %}
+        <p class="hx-muted">Community cards are not available for this game.</p>
+        {% endif %}
+    </section>
+
+    <div class="hx-hands">
+        <article class="hx-hand{% if result.winner == 'player' %} hx-hand--winner{% endif %}" aria-labelledby="hx-player-title">
+            <h2 id="hx-player-title">You{% if result.winner == "player" %} <span class="hx-tag">Winner</span>{% endif %}</h2>
+            <p class="hx-hand__name">{{ result.player_hand_category|default:"-" }}</p>
+
+            <h3 class="hx-label">Hole Cards</h3>
+            {% if result.player_cards %}
+            <ul class="hx-cards">
+                {% for card in result.player_cards %}<li>{% include "history/_playing_card.html" %}</li>{% endfor %}
+            </ul>
+            {% else %}<p class="hx-muted">Not available.</p>{% endif %}
+
+            <h3 class="hx-label">Best Five Cards</h3>
+            {% if result.player_best_five %}
+            <ul class="hx-cards hx-cards--hand">
+                {% for card in result.player_best_five %}<li>{% include "history/_playing_card.html" %}</li>{% endfor %}
+            </ul>
+            {% else %}<p class="hx-muted">Not available.</p>{% endif %}
+        </article>
+
+        <article class="hx-hand{% if result.winner == 'cpu' %} hx-hand--winner{% endif %}" aria-labelledby="hx-cpu-title">
+            <h2 id="hx-cpu-title">CPU{% if result.winner == "cpu" %} <span class="hx-tag">Winner</span>{% endif %}</h2>
+            <p class="hx-hand__name">{{ result.cpu_hand_category|default:"-" }}</p>
+
+            <h3 class="hx-label">Hole Cards</h3>
+            {% if result.cpu_cards %}
+            <ul class="hx-cards">
+                {% for card in result.cpu_cards %}<li>{% include "history/_playing_card.html" %}</li>{% endfor %}
+            </ul>
+            {% else %}<p class="hx-muted">Not available.</p>{% endif %}
+
+            <h3 class="hx-label">Best Five Cards</h3>
+            {% if result.cpu_best_five %}
+            <ul class="hx-cards hx-cards--hand">
+                {% for card in result.cpu_best_five %}<li>{% include "history/_playing_card.html" %}</li>{% endfor %}
+            </ul>
+            {% else %}<p class="hx-muted">Not available.</p>{% endif %}
+        </article>
+    </div>
+
+    <p class="hx-actions">
+        <a class="hx-btn hx-btn--secondary" href="{% url 'history:list' %}">Back to History</a>
+        <a class="hx-btn hx-btn--secondary" href="{{ dashboard_url|default:'/' }}">Back to Dashboard</a>
+    </p>
 </section>
 {% endblock %}
