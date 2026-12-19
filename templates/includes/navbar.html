@@ -50,6 +50,7 @@
         <h3>Masuk</h3>
         <form class="auth-form" action="{% url 'accounts:login' %}" method="post">
             {% csrf_token %}
+            <input type="hidden" name="next" value="">
             <label for="login-username">Username</label>
             <input id="login-username" name="username" type="text" autocomplete="username" required>
             <label for="login-password">Password</label>
@@ -65,6 +66,7 @@
         <h3>Daftar akun</h3>
         <form class="auth-form" action="{% url 'accounts:register' %}" method="post">
             {% csrf_token %}
+            <input type="hidden" name="next" value="">
             <label for="register-username">Username</label>
             <input id="register-username" name="username" type="text" autocomplete="username" required>
             <label for="register-password">Password</label>

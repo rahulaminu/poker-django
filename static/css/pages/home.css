@@ -266,7 +266,7 @@
     animation: table-breathe 3.8s ease-in-out 0.12s infinite alternate;
 }
 
-.intro-chip {
+.intro-token {
     position: absolute;
     display: grid;
     width: 82px;
@@ -283,18 +283,18 @@
     opacity: 0;
 }
 
-.intro-chip--left {
+.intro-token--left {
     top: 70%;
     left: -110px;
-    animation: chip-left-loop 3.2s cubic-bezier(0.16, 0.8, 0.28, 1) 0.25s infinite alternate;
+    animation: token-left-loop 3.2s cubic-bezier(0.16, 0.8, 0.28, 1) 0.25s infinite alternate;
 }
 
-.intro-chip--right {
+.intro-token--right {
     top: 70%;
     right: -110px;
     background: #2471a3;
     box-shadow: 0 0 0 5px #2471a3, 0 8px 18px rgb(0 0 0 / 35%);
-    animation: chip-right-loop 3.2s cubic-bezier(0.16, 0.8, 0.28, 1) 0.4s infinite alternate;
+    animation: token-right-loop 3.2s cubic-bezier(0.16, 0.8, 0.28, 1) 0.4s infinite alternate;
 }
 
 .intro-card-shell {
@@ -344,7 +344,7 @@
     }
 }
 
-@keyframes chip-left-loop {
+@keyframes token-left-loop {
     from {
         transform: translateX(0) rotate(-20deg);
         opacity: 0.62;
@@ -355,7 +355,7 @@
     }
 }
 
-@keyframes chip-right-loop {
+@keyframes token-right-loop {
     from {
         transform: translateX(0) rotate(20deg);
         opacity: 0.62;
@@ -411,3 +411,44 @@
     }
 }
 
+@media (max-width: 760px) {
+    .hero {
+        padding: 80px 0 60px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-action {
+        min-width: auto;
+        min-height: 48px;
+        width: 100%;
+    }
+
+    .hero-action.button--primary {
+        min-width: auto;
+        width: 100%;
+        font-size: 1rem;
+    }
+
+    .app-dialog,
+    .settings-dialog {
+        width: auto;
+        max-width: calc(100vw - 32px);
+        padding: 20px;
+    }
+
+    .theme-options {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .app-dialog.auth-dialog {
+        width: auto;
+    }
+}

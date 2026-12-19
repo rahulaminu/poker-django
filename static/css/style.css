@@ -63,7 +63,6 @@ html {
 body {
     display: flex;
     flex-direction: column;
-    min-width: 1024px;
     min-height: 100vh;
     margin: 0;
     background: var(--color-page);
@@ -349,27 +348,35 @@ button:focus-visible {
         scroll-behavior: auto;
     }
 
-    @media (max-width: 760px) {
-        .navbar-content {
-            flex-wrap: wrap;
-        }
-
-        .nav-account {
-            margin-left: auto;
-        }
-
-        .nav-links {
-            order: 1;
-            width: 100%;
-            justify-content: center;
-            gap: var(--space-4);
-        }
-    }
-
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0s !important;
+    }
+
+    .hero .container {
+        opacity: 1 !important;
+        animation: none !important;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar-content {
+        flex-wrap: wrap;
+    }
+
+    .nav-account {
+        margin-left: auto;
+    }
+
+    .nav-links {
+        order: 1;
+        width: 100%;
+        justify-content: center;
+        gap: var(--space-4);
     }
 }

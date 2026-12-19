@@ -124,6 +124,10 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
     }
 
     async function playCurrentTrack() {
+        if (playbackStarted) {
+            return;
+        }
+
         const track = musicTracks[currentTrackIndex];
         if (!track || !track.src) {
             playbackStarted = false;
@@ -162,7 +166,6 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
         if (!playbackStarted) {
             musicMuted = false;
             updateMusicToggle();
-            void playCurrentTrack();
             return;
         }
 
@@ -178,7 +181,7 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
             return;
         }
         currentTrackIndex = (currentTrackIndex + 1) % musicTracks.length;
-        void playCurrentTrack();
+        playCurrentTrack();
     });
 
     musicPlayer.addEventListener("error", () => {
@@ -188,5 +191,10 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
     });
 
     updateMusicToggle();
-    void playCurrentTrack();
+    const urlParams = new URLSearchParams(window.location.search);
+    const nextParam = urlParams.get("next");
+    if (nextParam) {
+        const nextInputs = document.querySelectorAll("input[name='next']");
+        nextInputs.forEach(input => input.value = nextParam);
+    }
 }

@@ -20,6 +20,10 @@ class RegisterForm(UserCreationForm):
 
     def clean_username(self):
         username = self.cleaned_data["username"]
-        if User.objects.filter(username__iexact=username).exists():
+        # Case-insensitive duplicate check
+        queryset = User.objects.filter(username__iexact=username)
+        if self.instance.pk:
+            queryset = queryset.exclude(pk=self.instance.pk)
+        if queryset.exists():
             raise forms.ValidationError("Username sudah dipakai.")
         return username
