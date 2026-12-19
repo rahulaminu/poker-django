@@ -1,0 +1,482 @@
+/* history.css - Game History, Game Details, dan Poker Rules (Issue #7).
+   Token warna mengikuti PRD bagian 16.2. Semua selector diawali .hx
+   supaya tidak bentrok dengan style.css milik Abe. */
+
+.hx {
+    --hx-bg: #0b1512;
+    --hx-surface: #13221b;
+    --hx-raised: #182820;
+    --hx-accent: #32c48d;
+    --hx-border: #294237;
+    --hx-text: #f5f5f5;
+    --hx-text-2: #aebdb5;
+    --hx-muted: #82948a;
+    --hx-subtle: #263a31;
+    /* Warna hasil: bukan bagian token PRD, ganti bila Abe punya token sendiri. */
+    --hx-lose: #f08a7a;
+    --hx-draw: #e3c46f;
+    /* Kartu */
+    --hx-face: #f7f2e5;
+    --hx-red: #b3262e;
+    --hx-black: #1c1c21;
+    --hx-card-w: 3.1rem;
+
+    box-sizing: border-box;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
+    background: var(--hx-bg);
+    color: var(--hx-text);
+    line-height: 1.55;
+}
+
+.hx *,
+.hx *::before,
+.hx *::after { box-sizing: inherit; }
+
+.hx h1,
+.hx h2,
+.hx h3 {
+    margin: 0;
+    font-family: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--hx-text);
+}
+
+.hx h1 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); }
+.hx h2 { font-size: 1.4rem; }
+.hx h3 { font-size: 1.1rem; }
+
+.hx p { margin: 0 0 0.75rem; }
+
+.hx a { color: var(--hx-accent); text-underline-offset: 0.18em; }
+
+.hx a:focus-visible,
+.hx-btn:focus-visible {
+    outline: 3px solid var(--hx-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.hx-muted { color: var(--hx-muted); }
+
+.hx-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.hx-head { margin-bottom: 1.75rem; }
+
+.hx-lead {
+    max-width: 62ch;
+    margin: 0.6rem 0 0;
+    color: var(--hx-text-2);
+}
+
+/* ---------- Tombol ---------- */
+
+.hx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0 0;
+}
+
+.hx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.55rem 1.25rem;
+    border: 1px solid var(--hx-border);
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.hx-btn--primary {
+    background: var(--hx-accent);
+    border-color: var(--hx-accent);
+    color: var(--hx-bg);
+}
+
+.hx-btn--primary:hover { filter: brightness(1.08); }
+
+.hx-btn--secondary {
+    background: transparent;
+    color: var(--hx-text);
+}
+
+.hx-btn--secondary:hover { background: var(--hx-raised); }
+
+/* ---------- Statistik ---------- */
+
+.hx-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0 0 2rem;
+    padding: 0;
+}
+
+.hx-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: 1rem 1.1rem;
+    background: var(--hx-surface);
+    border: 1px solid var(--hx-border);
+    border-radius: 12px;
+}
+
+.hx-stat dt { color: var(--hx-text-2); font-size: 0.9rem; }
+
+.hx-stat dd {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* ---------- Daftar history ---------- */
+
+.hx-games {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--hx-surface);
+    border: 1px solid var(--hx-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.hx-game {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding: 1rem 1.25rem;
+}
+
+.hx-game + .hx-game { border-top: 1px solid var(--hx-subtle); }
+
+.hx-game__when {
+    display: flex;
+    flex-direction: column;
+    color: var(--hx-text-2);
+    font-size: 0.92rem;
+}
+
+.hx-game__when span { color: var(--hx-muted); font-size: 0.85rem; }
+
+.hx-game__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+}
+
+.hx-game__hands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    color: var(--hx-text-2);
+}
+
+.hx-game__hands strong { color: var(--hx-text); font-weight: 600; }
+
+.hx-game__view { font-weight: 600; white-space: nowrap; }
+
+/* Lencana hasil: teks selalu ada, warna hanya penegas. */
+.hx-badge {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: var(--hx-raised);
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.hx-badge--win { color: var(--hx-accent); }
+.hx-badge--lose { color: var(--hx-lose); }
+.hx-badge--draw { color: var(--hx-draw); }
+
+.hx-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    color: var(--hx-text-2);
+    font-size: 0.95rem;
+}
+
+.hx-pager a,
+.hx-pager span[aria-disabled] {
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--hx-border);
+    border-radius: 10px;
+}
+
+.hx-pager span[aria-disabled] { opacity: 0.45; }
+
+.hx-empty {
+    padding: 3rem 1.25rem;
+    text-align: center;
+    background: var(--hx-surface);
+    border: 1px dashed var(--hx-border);
+    border-radius: 12px;
+}
+
+.hx-empty p { color: var(--hx-text-2); }
+.hx-empty .hx-actions { justify-content: center; }
+
+/* ---------- Game Details ---------- */
+
+.hx-banner {
+    padding: 1.5rem 1.5rem 1.25rem;
+    margin-bottom: 1.5rem;
+    background: var(--hx-surface);
+    border: 1px solid var(--hx-border);
+    border-left-width: 6px;
+    border-radius: 12px;
+}
+
+.hx-banner--win { border-left-color: var(--hx-accent); }
+.hx-banner--lose { border-left-color: var(--hx-lose); }
+.hx-banner--draw { border-left-color: var(--hx-draw); }
+
+.hx .hx-banner__label { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; }
+.hx-banner--win .hx-banner__label { color: var(--hx-accent); }
+.hx-banner--lose .hx-banner__label { color: var(--hx-lose); }
+.hx-banner--draw .hx-banner__label { color: var(--hx-draw); }
+
+.hx-banner__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.6rem 0 0;
+    color: var(--hx-text-2);
+}
+
+.hx-banner__status { color: var(--hx-muted); }
+
+.hx-block {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    background: var(--hx-surface);
+    border: 1px solid var(--hx-border);
+    border-radius: 12px;
+}
+
+.hx-block h2 { margin-bottom: 0.9rem; }
+
+.hx-hands {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.5rem;
+}
+
+.hx-hand {
+    padding: 1.25rem 1.5rem 1.5rem;
+    background: var(--hx-surface);
+    border: 1px solid var(--hx-border);
+    border-radius: 12px;
+}
+
+.hx-hand--winner { border: 2px solid var(--hx-accent); padding: calc(1.25rem - 1px) calc(1.5rem - 1px) calc(1.5rem - 1px); }
+
+.hx-tag {
+    margin-left: 0.5rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--hx-accent);
+    color: var(--hx-bg);
+    font-size: 0.8rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.hx-hand__name {
+    margin: 0.3rem 0 0.5rem;
+    color: var(--hx-accent);
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.hx-label {
+    margin: 1rem 0 0.5rem;
+    color: var(--hx-text-2);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ---------- Kartu ---------- */
+
+.hx-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Lima kartu ditumpuk seperti tangan; rank di kiri atas tetap terbaca. */
+.hx-cards--hand { flex-wrap: nowrap; gap: 0; }
+.hx-cards--hand > li + li { margin-left: -0.85rem; }
+
+.hx-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--hx-card-w);
+    aspect-ratio: 5 / 7;
+    padding: 0.28rem 0.2rem 0.4rem;
+    background: var(--hx-face);
+    border-radius: 6px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 6px 12px -6px rgba(0, 0, 0, 0.7);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1;
+    user-select: none;
+}
+
+.hx-card--red { color: var(--hx-red); }
+.hx-card--black { color: var(--hx-black); }
+
+.hx-card__rank {
+    align-self: flex-start;
+    padding-left: 0.15rem;
+    font-size: calc(var(--hx-card-w) * 0.36);
+    font-weight: 700;
+}
+
+.hx-card__suit { font-size: calc(var(--hx-card-w) * 0.56); }
+
+/* ---------- Poker Rules ---------- */
+
+.hx-section { margin-top: 2.5rem; }
+.hx-section h2 { margin-bottom: 0.75rem; }
+
+.hx-basics {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--hx-text-2);
+}
+
+.hx-basics li + li { margin-top: 0.35rem; }
+
+.hx-stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: stage;
+}
+
+.hx-stage {
+    padding: 1rem 1.1rem 0.5rem;
+    background: var(--hx-surface);
+    border: 1px solid var(--hx-border);
+    border-radius: 12px;
+    counter-increment: stage;
+}
+
+.hx-stage h3::before {
+    content: counter(stage) ". ";
+    color: var(--hx-accent);
+}
+
+.hx-stage p { margin: 0.35rem 0 0.6rem; color: var(--hx-text-2); font-size: 0.92rem; }
+.hx-stage .hx-stage__count { margin-bottom: 0; color: var(--hx-muted); font-size: 0.85rem; }
+
+.hx-ladder {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    background: var(--hx-surface);
+    border: 1px solid var(--hx-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.hx-rung {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    gap: 0.5rem 1.25rem;
+    align-items: center;
+    padding: 1.1rem 1.25rem;
+}
+
+.hx-rung + .hx-rung { border-top: 1px solid var(--hx-subtle); }
+
+.hx-rung__rank {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0;
+    border: 1px solid var(--hx-accent);
+    border-radius: 50%;
+    color: var(--hx-accent);
+    font-weight: 700;
+}
+
+.hx-rung__body p { max-width: 48ch; margin: 0.25rem 0 0; color: var(--hx-text-2); }
+.hx-rung__body .hx-rung__tie { color: var(--hx-muted); font-size: 0.92rem; }
+.hx-rung__tie strong { color: var(--hx-text-2); font-weight: 600; }
+
+.hx-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1rem;
+}
+
+.hx-note {
+    padding: 1rem 1.25rem 1.25rem;
+    background: var(--hx-raised);
+    border: 1px solid var(--hx-border);
+    border-left: 4px solid var(--hx-accent);
+    border-radius: 0 12px 12px 0;
+}
+
+.hx-note h3 { margin-bottom: 0.4rem; }
+.hx-note p { color: var(--hx-text-2); }
+.hx-rules-foot { margin-top: 1rem; }
+
+.hx-cta {
+    margin-top: 3rem;
+    padding: 2rem 1.25rem;
+    text-align: center;
+    background: var(--hx-surface);
+    border: 1px solid var(--hx-border);
+    border-radius: 12px;
+}
+
+.hx-cta .hx-actions { justify-content: center; margin-top: 1rem; }
+
+/* ---------- Layar kecil (mobile 390px sampai tablet) ---------- */
+
+@media (max-width: 44rem) {
+    .hx-rung { grid-template-columns: 2.25rem minmax(0, 1fr); }
+    .hx-rung .hx-cards { grid-column: 1 / -1; }
+}
+
+@media (max-width: 40rem) {
+    .hx { padding: 1.25rem 0.9rem 3rem; }
+    .hx-game { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    .hx-game__when { flex-direction: row; gap: 0.75rem; align-items: baseline; }
+    .hx-block, .hx-hand { padding-inline: 1.1rem; }
+}

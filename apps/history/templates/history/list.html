@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static history_extras %}
+
+{% block title %}Game History | Poker Django{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/history.css' %}">
+{% endblock %}
+
+{% block content %}
+{% url 'dashboard:home' as dashboard_url %}
+<section class="hx">
+    <header class="hx-head">
+        <h1>Game History</h1>
+        <p class="hx-lead">Your completed games against the CPU.</p>
+    </header>
+
+    <dl class="hx-stats">
+        <div class="hx-stat"><dt>Total Games</dt><dd>{{ stats.total_games }}</dd></div>
+        <div class="hx-stat"><dt>Wins</dt><dd>{{ stats.wins }}</dd></div>
+        <div class="hx-stat"><dt>Losses</dt><dd>{{ stats.losses }}</dd></div>
+        <div class="hx-stat"><dt>Draws</dt><dd>{{ stats.ties }}</dd></div>
+    </dl>
+
+    {% if has_history %}
+    <ol class="hx-games">
+        {% for item in results %}
+        <li class="hx-game">
+            <div class="hx-game__when">
+                <time datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:"M j, Y, H:i" }}</time>
+                <span>Completed</span>
+            </div>
+            <div class="hx-game__main">
+                <span class="hx-badge hx-badge--{{ item.outcome|outcome_class }}">{{ item.outcome|outcome_label }}</span>
+                <span class="hx-game__hands">
+                    <span>You: <strong>{{ item.player_hand_category|default:"-" }}</strong></span>
+                    <span>CPU: <strong>{{ item.cpu_hand_category|default:"-" }}</strong></span>
+                </span>
+            </div>
+            <a class="hx-game__view" href="{% url 'history:detail' item.pk %}">View Details<span class="hx-sr"> for the game on {{ item.created_at|date:"M j, Y, H:i" }}</span></a>
+        </li>
+        {% endfor %}
+    </ol>
+
+    {% if page_obj.has_other_pages %}
+    <nav class="hx-pager" aria-label="History pages">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" rel="prev">Previous</a>
+        {% else %}
+        <span aria-disabled="true">Previous</span>
+        {% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" rel="next">Next</a>
+        {% else %}
+        <span aria-disabled="true">Next</span>
+        {% endif %}
+    </nav>
+    {% endif %}
+
+    {% else %}
+    <div class="hx-empty">
+        <h2>Your table is waiting.</h2>
+        <p>Start your first game. Finished games will appear here.</p>
+        <p class="hx-actions">
+            <a class="hx-btn hx-btn--primary" href="{{ dashboard_url|default:'/' }}">Go to Dashboard</a>
+            <a class="hx-btn hx-btn--secondary" href="{% url 'history:tutorial' %}">Learn the Rules</a>
+        </p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
