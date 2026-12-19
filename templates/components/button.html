@@ -1,0 +1,7 @@
+{% with variant=variant|default:"primary" %}
+    {% if href %}
+        <a class="button button--{{ variant }} {{ modifier_class }}"{% if disabled %} aria-disabled="true" tabindex="-1"{% else %} href="{{ href }}"{% endif %}>{{ label }}</a>
+    {% else %}
+        <button class="button button--{{ variant }} {{ modifier_class }}" type="{{ button_type|default:'button' }}"{% if button_id %} id="{{ button_id }}"{% endif %}{% if dialog_id %} aria-haspopup="dialog" aria-controls="{{ dialog_id }}"{% endif %}{% if close_dialog %} data-dialog-close{% endif %}{% if disabled %} disabled{% endif %}>{{ label }}</button>
+    {% endif %}
+{% endwith %}

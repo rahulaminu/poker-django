@@ -1,4 +1,4 @@
-<nav class="navbar">
+<nav class="navbar" aria-label="Main navigation">
     <div class="container navbar-content">
         <a class="brand" href="{% url 'dashboard:home' %}">
             POKER<span>.</span>
@@ -6,8 +6,78 @@
 
         <div class="nav-links">
             <a href="{% url 'dashboard:home' %}">Home</a>
-            <a href="#about">About Game</a>
-            <a href="#rules">Poker Rules</a>
+            <a href="{% url 'dashboard:home' %}#about">About Game</a>
+            <a href="{% url 'dashboard:home' %}#rules">Poker Rules</a>
+        </div>
+
+        <div class="nav-account">
+            {% if user.is_authenticated %}
+                <span class="nav-account__name">Halo, {{ user.username }}</span>
+                <form action="{% url 'accounts:logout' %}" method="post">
+                    {% csrf_token %}
+                    <button class="button button--secondary nav-account__button" type="submit">Keluar</button>
+                </form>
+            {% else %}
+                <button
+                    class="button button--primary nav-account__button"
+                    id="login-button"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="auth-dialog">
+                    Masuk
+                </button>
+            {% endif %}
         </div>
     </div>
 </nav>
+
+{% if not user.is_authenticated %}
+<dialog class="app-dialog auth-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+    <div class="dialog-header">
+        <h2 id="auth-dialog-title">Akun Poker</h2>
+        <button class="button button--ghost dialog-close" type="button" aria-label="Tutup" data-dialog-close>×</button>
+    </div>
+
+    {% if messages %}
+        <div class="auth-messages" role="alert">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <section class="auth-panel" data-auth-panel="login">
+        <h3>Masuk</h3>
+        <form class="auth-form" action="{% url 'accounts:login' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" type="text" autocomplete="username" required>
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="button button--primary" type="submit">Masuk</button>
+        </form>
+        <p class="auth-switch">Belum punya akun?
+            <button type="button" class="auth-switch__button" data-auth-switch="register">Daftar</button>
+        </p>
+    </section>
+
+    <section class="auth-panel" data-auth-panel="register" hidden>
+        <h3>Daftar akun</h3>
+        <form class="auth-form" action="{% url 'accounts:register' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="">
+            <label for="register-username">Username</label>
+            <input id="register-username" name="username" type="text" autocomplete="username" required>
+            <label for="register-password">Password</label>
+            <input id="register-password" name="password1" type="password" autocomplete="new-password" required>
+            <label for="register-password-confirm">Ulangi password</label>
+            <input id="register-password-confirm" name="password2" type="password" autocomplete="new-password" required>
+            <button class="button button--primary" type="submit">Buat akun</button>
+        </form>
+        <p class="auth-switch">Sudah punya akun?
+            <button type="button" class="auth-switch__button" data-auth-switch="login">Masuk</button>
+        </p>
+    </section>
+</dialog>
+{% endif %}
