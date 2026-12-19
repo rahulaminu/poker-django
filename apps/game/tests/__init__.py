@@ -1,0 +1,1 @@
+"""Tests untuk app game."""
