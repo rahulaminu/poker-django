@@ -11,8 +11,8 @@
 <section class="hero">
     <div class="poker-intro" aria-hidden="true">
         <div class="intro-table"></div>
-        <div class="intro-chip intro-chip--left">POKER</div>
-        <div class="intro-chip intro-chip--right">POKER</div>
+        <div class="intro-token intro-token--left">POKER</div>
+        <div class="intro-token intro-token--right">POKER</div>
         <div class="intro-card-shell intro-card-shell--left">
             {% include "components/playing_card.html" with rank="A" suit="♠" modifier_class="intro-card" only %}
         </div>
@@ -116,8 +116,7 @@
     <p>Texas Hold'em memakai dua kartu pribadi dan lima community cards. Susun kombinasi lima kartu terbaik.</p>
     <h3>Urutan kombinasi tertinggi ke terendah</h3>
     <ol class="hand-rankings">
-        <li><strong>Royal Flush</strong> — A, K, Q, J, 10 dengan suit yang sama.</li>
-        <li><strong>Straight Flush</strong> — lima rank berurutan dengan suit yang sama.</li>
+        <li><strong>Straight Flush</strong> — lima rank berurutan dengan suit yang sama (termasuk Royal Flush, A high).</li>
         <li><strong>Four of a Kind</strong> — empat kartu dengan rank yang sama.</li>
         <li><strong>Full House</strong> — three of a kind dan one pair.</li>
         <li><strong>Flush</strong> — lima kartu dengan suit yang sama.</li>

@@ -199,5 +199,4 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
         const nextInputs = document.querySelectorAll("input[name='next']");
         nextInputs.forEach(input => input.value = nextParam);
     }
-    void playCurrentTrack();
 }
