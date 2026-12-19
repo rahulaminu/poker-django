@@ -48,7 +48,7 @@ class AccountAuthenticationTests(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertIn("/?auth=login", response.url)
         home = self.client.get(response.url)
-        self.assertContains(home, "Username atau password tidak sesuai.")
+        self.assertContains(home, "Nama pengguna atau kata sandi tidak sesuai.")
 
     def test_login_post_invalid_username_reopens_dialog(self):
         response = self.client.post(reverse("accounts:login"), {"username": "nope", "password": "x"})
@@ -92,7 +92,7 @@ class AccountAuthenticationTests(TestCase):
         })
         self.assertEqual(response.status_code, 302)
         home = self.client.get(response.url)
-        self.assertContains(home, "Username sudah dipakai.", html=False)
+        self.assertContains(home, "Nama pengguna sudah dipakai.", html=False)
         self.assertEqual(get_user_model().objects.count(), 2)  # player + Budi
 
     def test_registration_rejects_existing_username(self):
@@ -102,7 +102,7 @@ class AccountAuthenticationTests(TestCase):
         })
         self.assertEqual(response.status_code, 302)
         home = self.client.get(response.url)
-        self.assertContains(home, "Username sudah dipakai.", html=False)
+        self.assertContains(home, "Nama pengguna sudah dipakai.", html=False)
         self.assertEqual(get_user_model().objects.count(), 2)  # player + Budi
 
 

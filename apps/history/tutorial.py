@@ -1,4 +1,4 @@
-"""Halaman Poker Rules: data statis dan view-nya (tanpa database).
+"""Halaman Aturan Poker: data statis dan view-nya (tanpa database).
 
 Isi mengikuti PRD v1.1: bagian 9 (ranking dan tie-breaker) dan bagian 18.1
 (format kartu {"rank": "A", "suit": "SPADES", "display": "A♠"}).
@@ -15,91 +15,91 @@ def _c(rank, suit):
 S, H, D, C = "SPADES", "HEARTS", "DIAMONDS", "CLUBS"
 
 STAGES = [
-    {"name": "Pre-Flop", "community": 0,
-     "text": "You and the CPU each receive two cards. The CPU's cards stay face down."},
+    {"name": "Pra-Flop", "community": 0,
+     "text": "Kamu dan CPU masing-masing menerima dua kartu. Kartu CPU tetap tertutup."},
     {"name": "Flop", "community": 3,
-     "text": "Three community cards are revealed."},
+     "text": "Tiga kartu bersama dibuka."},
     {"name": "Turn", "community": 4,
-     "text": "A fourth community card is revealed."},
+     "text": "Kartu bersama keempat dibuka."},
     {"name": "River", "community": 5,
-     "text": "The fifth and last community card is revealed."},
-    {"name": "Showdown", "community": 5,
-     "text": "The CPU's cards are revealed and the winner is decided."},
+     "text": "Kartu bersama kelima dan terakhir dibuka."},
+    {"name": "Pertunjukan", "community": 5,
+     "text": "Kartu CPU dibuka dan pemenang ditentukan."},
 ]
 
 BASICS = [
-    "You play one-on-one against the CPU with a standard 52-card deck.",
-    "Each side has two private cards. Five community cards are shared.",
-    "Your hand is the best five cards out of the seven available to you.",
-    "The game moves forward only with the Continue button, until Showdown.",
+    "Kamu bermain satu lawan satu melawan CPU memakai dek standar 52 kartu.",
+    "Tiap pihak punya dua kartu pribadi. Lima kartu bersama dipakai bersama.",
+    "Kombinasimu adalah lima kartu terbaik dari tujuh kartu yang tersedia.",
+    "Permainan maju hanya lewat tombol Lanjut, sampai Pertunjukan.",
 ]
 
 CATEGORIES = [
     {
         "rank": 1, "name": "High Card",
-        "description": "No other combination. The highest card counts first.",
-        "tiebreak": "Compare all five cards from highest to lowest.",
+        "description": "Tanpa kombinasi lain. Kartu tertinggi yang dihitung pertama.",
+        "tiebreak": "Bandingkan kelima kartu dari tertinggi ke terendah.",
         "cards": [_c("A", S), _c("J", D), _c("8", C), _c("5", H), _c("3", S)],
     },
     {
         "rank": 2, "name": "One Pair",
-        "description": "Two cards of the same rank.",
-        "tiebreak": "Compare the pair, then the three kickers from highest to lowest.",
+        "description": "Dua kartu dengan rank yang sama.",
+        "tiebreak": "Bandingkan pasangan, lalu tiga kartu pembanding dari tertinggi ke terendah.",
         "cards": [_c("K", S), _c("K", D), _c("9", C), _c("6", H), _c("2", S)],
     },
     {
         "rank": 3, "name": "Two Pair",
-        "description": "Two different pairs.",
-        "tiebreak": "Compare the higher pair, then the lower pair, then the kicker.",
+        "description": "Dua pasang rank yang berbeda.",
+        "tiebreak": "Bandingkan pasangan tertinggi, lalu pasangan kedua, lalu kartu pembanding.",
         "cards": [_c("Q", S), _c("Q", H), _c("7", D), _c("7", C), _c("3", S)],
     },
     {
         "rank": 4, "name": "Three of a Kind",
-        "description": "Three cards of the same rank.",
-        "tiebreak": "Compare the triplet, then the two kickers.",
+        "description": "Tiga kartu dengan rank yang sama.",
+        "tiebreak": "Bandingkan triplet, lalu dua kartu pembanding.",
         "cards": [_c("9", S), _c("9", H), _c("9", D), _c("K", C), _c("4", S)],
     },
     {
         "rank": 5, "name": "Straight",
-        "description": "Five cards in sequence. Suits can be mixed.",
-        "tiebreak": "Compare the highest card of the straight.",
+        "description": "Lima rank berurutan. Suit boleh berbeda.",
+        "tiebreak": "Bandingkan kartu tertinggi pada lurus.",
         "cards": [_c("5", C), _c("6", D), _c("7", S), _c("8", H), _c("9", C)],
     },
     {
         "rank": 6, "name": "Flush",
-        "description": "Five cards of the same suit, not in sequence.",
-        "tiebreak": "Compare the five cards from highest to lowest.",
+        "description": "Lima kartu dengan suit yang sama, tidak harus berurutan.",
+        "tiebreak": "Bandingkan kelima kartu dari tertinggi ke terendah.",
         "cards": [_c("A", H), _c("J", H), _c("8", H), _c("6", H), _c("3", H)],
     },
     {
         "rank": 7, "name": "Full House",
-        "description": "Three of a Kind plus One Pair.",
-        "tiebreak": "Compare the triplet, then the pair.",
+        "description": "Three of a Kind ditambah One Pair.",
+        "tiebreak": "Bandingkan triplet, lalu pasangan.",
         "cards": [_c("10", S), _c("10", H), _c("10", D), _c("4", C), _c("4", S)],
     },
     {
         "rank": 8, "name": "Four of a Kind",
-        "description": "Four cards of the same rank.",
-        "tiebreak": "Compare the four of a kind, then the kicker.",
+        "description": "Empat kartu dengan rank yang sama.",
+        "tiebreak": "Bandingkan empat kartu serupa, lalu kartu pembanding.",
         "cards": [_c("8", S), _c("8", H), _c("8", D), _c("8", C), _c("K", S)],
     },
     {
         "rank": 9, "name": "Straight Flush",
-        "description": "Five cards in sequence, all of the same suit.",
-        "tiebreak": "Compare the highest card of the straight flush.",
+        "description": "Lima rank berurutan dengan suit yang sama.",
+        "tiebreak": "Bandingkan kartu tertinggi pada lurus siraman.",
         "cards": [_c("5", S), _c("6", S), _c("7", S), _c("8", S), _c("9", S)],
     },
 ]
 
-# Aturan khusus dari PRD bagian 9: Ace-low straight dan Royal Flush.
+# Aturan khusus dari PRD bagian 9: Ace-low Straight dan Royal Flush.
 ACE_LOW_CARDS = [_c("A", S), _c("2", H), _c("3", D), _c("4", C), _c("5", S)]
 ROYAL_FLUSH_CARDS = [_c("10", S), _c("J", S), _c("Q", S), _c("K", S), _c("A", S)]
 
 
 def tutorial_view(request):
-    """Poker Rules: dasar permainan, tahap ronde, sembilan hand ranking.
+    """Aturan Poker: dasar permainan, tahap ronde, sembilan kombinasi kartu.
 
-    Halaman statis tanpa login (PRD: Visitor boleh melihat Poker Rules).
+    Halaman statis tanpa login (PRD: pengunjung boleh melihat Aturan Poker).
     """
     from django.shortcuts import render
 

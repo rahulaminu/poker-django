@@ -37,7 +37,7 @@ class GameServiceError(Exception):
 
     status = 500
     code = "INTERNAL_ERROR"
-    default_message = "Unexpected game error."
+    default_message = "Terjadi kesalahan pada permainan."
 
     def __init__(self, message: str | None = None, details: dict | None = None):
         self.message = message or self.default_message
@@ -57,25 +57,25 @@ class GameServiceError(Exception):
 class GameValidationError(GameServiceError):
     status = 400
     code = "VALIDATION_ERROR"
-    default_message = "Request body atau expected_stage tidak valid."
+    default_message = "Isi request atau expected_stage tidak valid."
 
 
 class GameNotFoundError(GameServiceError):
     status = 404
     code = "GAME_NOT_FOUND"
-    default_message = "Game session tidak ditemukan."
+    default_message = "Sesi permainan tidak ditemukan."
 
 
 class StageConflictError(GameServiceError):
     status = 409
     code = "STAGE_CONFLICT"
-    default_message = "Game stage has changed. Refresh the game state and try again."
+    default_message = "Tahap telah berubah. Segarkan keadaan meja dan coba lagi."
 
 
 class GameAlreadyCompletedError(GameServiceError):
     status = 409
     code = "GAME_ALREADY_COMPLETED"
-    default_message = "This game is already completed."
+    default_message = "Permainan ini sudah selesai."
 
 
 class InvalidGameStageError(GameServiceError):
@@ -83,7 +83,7 @@ class InvalidGameStageError(GameServiceError):
 
     status = 409
     code = "INVALID_GAME_STAGE"
-    default_message = "This game cannot advance from its current stage."
+    default_message = "Permainan tidak dapat lanjut dari tahap ini."
 
 
 # --- Query --------------------------------------------------------------------
@@ -139,7 +139,7 @@ def advance_game(
     request ganda. ``action`` (PRD) harus ``ADVANCE`` bila dikirim.
     """
     if action is not None and str(action).upper() != "ADVANCE":
-        raise GameValidationError("Only 'ADVANCE' action is supported.")
+        raise GameValidationError("Hanya aksi 'ADVANCE' yang didukung.")
     if expected_stage is not None and not is_valid_stage(expected_stage):
         raise GameValidationError(f"expected_stage tidak dikenal: {expected_stage!r}")
 
@@ -159,7 +159,7 @@ def advance_game(
             raise GameAlreadyCompletedError()
         if expected_stage is not None and expected_stage != game.stage:
             raise StageConflictError(
-                f"Stage di server adalah {game.stage!r}, bukan {expected_stage!r}."
+                f"Tahap di server adalah {game.stage!r}, bukan {expected_stage!r}."
             )
 
         target = next_stage(game.stage)
@@ -294,20 +294,20 @@ def serialize_game(game: GameSession) -> dict[str, Any]:
         except (ValueError, KeyError, TypeError):
             # Field tersimpan tetap dipakai bila evaluasi ulang gagal.
             player_payload = {
-                "display_name": game.player_hand_category,
+                "display_name": game.player_hand_category or "",
                 "best_five_cards": [
                     c["code"] for c in (game.player_best_five or [])
                 ],
             }
             cpu_payload = {
-                "display_name": game.cpu_hand_category,
+                "display_name": game.cpu_hand_category or "",
                 "best_five_cards": [c["code"] for c in (game.cpu_best_five or [])],
             }
 
         winner_labels = {
-            GameSession.Winner.PLAYER: "You win!",
-            GameSession.Winner.CPU: "CPU wins",
-            GameSession.Winner.DRAW: "It's a draw",
+            GameSession.Winner.PLAYER: "Kamu menang!",
+            GameSession.Winner.CPU: "CPU menang",
+            GameSession.Winner.DRAW: "Hasil seri",
         }
         points = {
             GameSession.Winner.PLAYER: 3,

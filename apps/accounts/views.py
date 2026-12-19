@@ -30,7 +30,7 @@ def login_view(request):
             if next_url:
                 return redirect(_safe_next(next_url, reverse("dashboard:home")))
             return redirect(reverse("dashboard:home"))
-        messages.error(request, "Username atau password tidak sesuai.")
+        messages.error(request, "Nama pengguna atau kata sandi tidak sesuai.")
         return redirect(f"{_home_url('login')}&next={next_url}")
     else:
         form = AuthenticationForm(request)

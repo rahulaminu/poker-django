@@ -7,6 +7,8 @@ from . import views
 app_name = "game"
 
 urlpatterns = [
+    # Halaman meja untuk pemain.
+    path("play/", views.game_page, name="game-page"),
     # Kontrak tim (docs/data-contract.md).
     path("api/games/", views.new_game, name="api-game-list"),
     path("api/games/<uuid:game_id>/", views.game_detail, name="api-game-detail"),

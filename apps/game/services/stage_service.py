@@ -39,13 +39,12 @@ BURN_COUNT: dict[str, int] = {
 }
 
 STAGE_LABELS: dict[str, str] = {
-    "pre_flop": "Pre-Flop",
+    "pre_flop": "Pra-Flop",
     "flop": "Flop",
     "turn": "Turn",
     "river": "River",
-    "showdown": "Showdown",
+    "showdown": "Pertunjukan",
 }
-
 
 def next_stage(stage: str) -> str | None:
     """Tahap setelah ``stage``, atau ``None`` bila sudah Showdown."""
