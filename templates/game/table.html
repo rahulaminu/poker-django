@@ -13,9 +13,9 @@
   class="poker-table-container"
   data-session-id="{{ session_id }}"
   data-advance-url="{{ advance_url }}"
-  data-initial-state='{{ initial_state_json|escapejs }}'
   data-cards-img-base="{% static 'images/cards/' %}"
 >
+  {{ initial_state|json_script:"poker-initial-state" }}
   {% csrf_token %}
   <header class="table-header">
     <div>

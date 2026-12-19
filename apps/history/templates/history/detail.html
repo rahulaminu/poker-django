@@ -32,7 +32,7 @@
     <div class="hx-hands">
         <article class="hx-hand{% if result.winner == 'player' %} hx-hand--winner{% endif %}" aria-labelledby="hx-player-title">
             <h2 id="hx-player-title">Kamu{% if result.winner == "player" %} <span class="hx-tag">Pemenang</span>{% endif %}</h2>
-            <p class="hx-hand__name">{{ result.player_hand_category|hand_name|default:"-" }}</p>
+            <p class="hx-hand__name">Kombinasi: <strong>{{ result.player_hand_category|default:"-" }}</strong></p>
 
             <h3 class="hx-label">Kartu Pribadi</h3>
             {% if result.player_cards %}
@@ -51,7 +51,7 @@
 
         <article class="hx-hand{% if result.winner == 'cpu' %} hx-hand--winner{% endif %}" aria-labelledby="hx-cpu-title">
             <h2 id="hx-cpu-title">CPU{% if result.winner == "cpu" %} <span class="hx-tag">Pemenang</span>{% endif %}</h2>
-            <p class="hx-hand__name">{{ result.cpu_hand_category|hand_name|default:"-" }}</p>
+            <p class="hx-hand__name">Kombinasi: <strong>{{ result.cpu_hand_category|default:"-" }}</strong></p>
 
             <h3 class="hx-label">Kartu Pribadi</h3>
             {% if result.cpu_cards %}

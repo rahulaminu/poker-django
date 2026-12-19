@@ -110,7 +110,7 @@ def game_page(request):
         {
             "session_id": str(game.pk),
             "advance_url": reverse("game:api-game-advance", args=[game.pk]),
-            "initial_state_json": json.dumps(serialize_game(game)),
+            "initial_state": serialize_game(game),
             "dashboard_url": reverse("dashboard:home"),
         },
     )

@@ -46,26 +46,6 @@ STAGE_LABELS: dict[str, str] = {
     "showdown": "Pertunjukan",
 }
 
-# Nama kategori engine (Inggris) -> nama tampilan Bahasa Indonesia.
-HAND_NAMES: dict[str, str] = {
-    "High Card": "Kartu Tinggi",
-    "One Pair": "Satu Pasangan",
-    "Two Pair": "Dua Pasangan",
-    "Three of a Kind": "Tiga Serupa",
-    "Straight": "Lurus",
-    "Flush": "Siraman",
-    "Full House": "Rumah Penuh",
-    "Four of a Kind": "Empat Serupa",
-    "Straight Flush": "Lurus Siraman",
-    "Royal Flush": "Siraman Kerajaan",
-}
-
-
-def hand_name(name: str) -> str:
-    """Terjemahkan nama kombinasi untuk tampilan client."""
-    return HAND_NAMES.get(name, name)
-
-
 def next_stage(stage: str) -> str | None:
     """Tahap setelah ``stage``, atau ``None`` bila sudah Showdown."""
     return NEXT_STAGE.get(stage)

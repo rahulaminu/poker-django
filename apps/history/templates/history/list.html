@@ -33,8 +33,8 @@
             <div class="hx-game__main">
                 <span class="hx-badge hx-badge--{{ item.outcome|outcome_class }}">{{ item.outcome|outcome_label }}</span>
                 <span class="hx-game__hands">
-                    <span>Kamu: <strong>{{ item.player_hand_category|hand_name|default:"-" }}</strong></span>
-                    <span>CPU: <strong>{{ item.cpu_hand_category|hand_name|default:"-" }}</strong></span>
+                    <span>Kamu: <strong>{{ item.player_hand_category|default:"-" }}</strong></span>
+                    <span>CPU: <strong>{{ item.cpu_hand_category|default:"-" }}</strong></span>
                 </span>
             </div>
             <a class="hx-game__view" href="{% url 'history:detail' item.pk %}">Lihat Detail<span class="hx-sr"> untuk permainan pada {{ item.created_at|date:"M j, Y, H:i" }}</span></a>

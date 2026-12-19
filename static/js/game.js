@@ -50,18 +50,6 @@
 
   const REQUEST_TIMEOUT_MS = 15000;
 
-  const PREVIEW_FIXTURE = {
-    stage: "pre_flop",
-    stage_label: "Pra-Flop",
-    player_cards: [
-      { rank: "A", suit: "S" },
-      { rank: "K", suit: "H" },
-    ],
-    cpu_cards: [{ face_down: true }, { face_down: true }],
-    community_cards: [],
-    is_showdown: false,
-  };
-
   /* ==========================================================
      Elemen DOM
      ========================================================== */
@@ -289,7 +277,12 @@
 
     stageBadge.textContent = label ? `Tahap: ${label}` : "Tahap: -";
     renderCardRow(playerCardsEl, state.player_cards, false);
-    renderCardRow(cpuCardsEl, state.cpu_cards, !isShowdown);
+    // Sebelum Showdown API tidak mengirim cpu_cards. Tampilkan dua kartu
+    // tertutup agar kursi CPU tetap terlihat tanpa membocorkan isinya.
+    const cpuCards = isShowdown
+      ? state.cpu_cards
+      : [{ face_down: true }, { face_down: true }];
+    renderCardRow(cpuCardsEl, cpuCards, false);
     renderCardRow(communityCardsEl, state.community_cards, false);
 
     if (isShowdown) renderShowdown(state);
@@ -367,10 +360,10 @@
      ========================================================== */
 
   function readInitialState() {
-    const raw = cleanTemplateValue(container.dataset.initialState);
-    if (!raw) return null;
+    const node = document.getElementById("poker-initial-state");
+    if (!node) return null;
     try {
-      const parsed = JSON.parse(raw);
+      const parsed = JSON.parse(node.textContent);
       return parsed && typeof parsed === "object" && Object.keys(parsed).length
         ? parsed
         : null;
@@ -380,5 +373,9 @@
   }
 
   continueBtn.addEventListener("click", handleContinue);
-  renderState(readInitialState() || PREVIEW_FIXTURE);
+  const initial = readInitialState();
+  if (initial) renderState(initial);
+  else if (detailUrl) {
+    refreshState().then(renderState).catch(() => setError("Gagal memuat keadaan meja."));
+  }
 })();

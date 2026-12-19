@@ -1,22 +1,29 @@
 """Filter kecil untuk menampilkan kartu dan hasil di template riwayat/tutorial.
 
-Format kartu yang didukung (keduanya, karena kontrak final belum dikunci):
-  - PRD 18.1 : {"rank": "A", "suit": "SPADES", "display": "A♠"}
-  - engine   : {"rank": 14,  "suit": "spades"}
+Format kartu yang didukung:
+  - kontrak API: {"rank": "A", "suit": "S", "code": "AS"}  (S/H/D/C)
+  - PRD 18.1   : {"rank": "A", "suit": "SPADES", "display": "A♠"}
+  - engine     : {"rank": 14,  "suit": "spades"}
 """
 from django import template
-
-from apps.game.services.stage_service import hand_name as _hand_name
 
 register = template.Library()
 
 _FACE_RANKS = {1: "A", 11: "J", 12: "Q", 13: "K", 14: "A"}
 _RANK_NAMES = {"A": "As", "K": "Raja", "Q": "Ratu", "J": "Ksatria"}
 _SUITS = {
+    "s": ("♠", "Sekop", "black"),
+    "h": ("♥", "Hati", "red"),
+    "d": ("♦", "Wajik", "red"),
+    "c": ("♣", "Keriting", "black"),
     "spades": ("♠", "Sekop", "black"),
+    "spade": ("♠", "Sekop", "black"),
     "hearts": ("♥", "Hati", "red"),
+    "heart": ("♥", "Hati", "red"),
     "diamonds": ("♦", "Wajik", "red"),
+    "diamond": ("♦", "Wajik", "red"),
     "clubs": ("♣", "Keriting", "black"),
+    "club": ("♣", "Keriting", "black"),
 }
 _UNKNOWN_SUIT = ("?", "Tidak diketahui", "black")
 # (label, css class). Nilai `outcome` dari services.py: win / lose / tie.
@@ -86,8 +93,3 @@ def outcome_class(value):
     """Nama kelas CSS: win / lose / draw."""
     return _OUTCOMES.get(str(value).strip().lower(), _UNKNOWN_OUTCOME)[1]
 
-
-@register.filter
-def hand_name(value):
-    """Nama kombinasi engine -> Bahasa Indonesia untuk tampilan."""
-    return _hand_name(str(value or ""))

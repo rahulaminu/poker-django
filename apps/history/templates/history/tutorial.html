@@ -60,16 +60,16 @@
         <h2 id="hx-special-title">Yang Perlu Diketahui</h2>
         <div class="hx-notes">
             <aside class="hx-note" aria-labelledby="hx-acelow-title">
-                <h3 id="hx-acelow-title">Lurus Rendah As</h3>
+                <h3 id="hx-acelow-title">Ace-low Straight</h3>
                 <p>A-2-3-4-5 dihitung sebagai lurus, dan kartu tertingginya adalah 5.</p>
-                <ul class="hx-cards hx-cards--hand" aria-label="Contoh Lurus Rendah As">
+                <ul class="hx-cards hx-cards--hand" aria-label="Contoh Ace-low Straight">
                     {% for card in ace_low_cards %}<li>{% include "history/_playing_card.html" %}</li>{% endfor %}
                 </ul>
             </aside>
             <aside class="hx-note" aria-labelledby="hx-royal-title">
-                <h3 id="hx-royal-title">Siraman Kerajaan</h3>
-                <p>10-J-Q-K-A dengan suit yang sama. Ini adalah Lurus Siraman tertinggi, bukan kategori kesepuluh.</p>
-                <ul class="hx-cards hx-cards--hand" aria-label="Contoh Siraman Kerajaan">
+                <h3 id="hx-royal-title">Royal Flush</h3>
+                <p>10-J-Q-K-A dengan suit yang sama. Ini adalah Straight Flush tertinggi, bukan kategori kesepuluh.</p>
+                <ul class="hx-cards hx-cards--hand" aria-label="Contoh Royal Flush">
                     {% for card in royal_flush_cards %}<li>{% include "history/_playing_card.html" %}</li>{% endfor %}
                 </ul>
             </aside>

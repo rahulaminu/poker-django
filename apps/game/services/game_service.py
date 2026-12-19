@@ -23,7 +23,6 @@ from .stage_service import (
     STAGE_LABELS,
     cards_from_dicts,
     cards_to_dicts,
-    hand_name,
     is_valid_stage,
     next_stage,
     take_cards,
@@ -246,7 +245,7 @@ def _iso(value: datetime | None) -> str | None:
 def _hand_payload(hand, best_five_json: list) -> dict[str, Any]:
     return {
         "category": hand.category.name.lower(),
-        "display_name": hand_name(hand.name),
+        "display_name": hand.name,
         # Kontrak tim memakai daftar kode; PRD memakai objek kartu lengkap.
         "best_five_cards": [card["code"] for card in best_five_json],
         "best_five": best_five_json,
@@ -295,13 +294,13 @@ def serialize_game(game: GameSession) -> dict[str, Any]:
         except (ValueError, KeyError, TypeError):
             # Field tersimpan tetap dipakai bila evaluasi ulang gagal.
             player_payload = {
-                "display_name": hand_name(game.player_hand_category or ""),
+                "display_name": game.player_hand_category or "",
                 "best_five_cards": [
                     c["code"] for c in (game.player_best_five or [])
                 ],
             }
             cpu_payload = {
-                "display_name": hand_name(game.cpu_hand_category or ""),
+                "display_name": game.cpu_hand_category or "",
                 "best_five_cards": [c["code"] for c in (game.cpu_best_five or [])],
             }
 

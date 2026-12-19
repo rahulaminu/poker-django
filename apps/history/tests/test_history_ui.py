@@ -12,8 +12,8 @@ User = get_user_model()
 PASSWORD = "KataSandiKuat123!"
 
 CATEGORY_ORDER = [
-    "Kartu Tinggi", "Satu Pasangan", "Dua Pasangan", "Tiga Serupa", "Lurus",
-    "Siraman", "Rumah Penuh", "Empat Serupa", "Lurus Siraman",
+    "High Card", "One Pair", "Two Pair", "Three of a Kind", "Straight",
+    "Flush", "Full House", "Four of a Kind", "Straight Flush",
 ]
 # Tidak boleh ada elemen taruhan/uang (PRD bagian 1 dan 5). Poin juga tidak
 # ditampilkan di MVP (PRD bagian 7).
@@ -63,6 +63,19 @@ class FilterTests(TestCase):
         self.assertEqual(self.render("{{ v|suit_color }}", v="DIAMONDS"), "red")
         self.assertEqual(self.render("{{ v|suit_color }}", v="clubs"), "black")
 
+    def test_suit_api_codes_and_full_names(self):
+        """Kartu dari API memakai S/H/D/C; keduanya harus tampil, bukan '?'."""
+        for raw, symbol, name, color in (
+            ("S", "♠", "Sekop", "black"),
+            ("H", "♥", "Hati", "red"),
+            ("D", "♦", "Wajik", "red"),
+            ("C", "♣", "Keriting", "black"),
+            ("SPADES", "♠", "Sekop", "black"),
+        ):
+            self.assertEqual(self.render("{{ v|suit_symbol }}", v=raw), symbol, raw)
+            self.assertEqual(self.render("{{ v|suit_name }}", v=raw), name, raw)
+            self.assertEqual(self.render("{{ v|suit_color }}", v=raw), color, raw)
+
     def test_outcome_labels_follow_prd(self):
         self.assertEqual(self.render("{{ v|outcome_label }}", v="win"), "Kamu Menang")
         self.assertEqual(self.render("{{ v|outcome_label }}", v="lose"), "CPU Menang")
@@ -93,8 +106,8 @@ class PokerRulesPageTests(TestCase):
             self.assertTrue(c["tiebreak"], c["name"])
 
     def test_special_rules_and_cta(self):
-        self.assertContains(self.resp, "Lurus Rendah As")
-        self.assertContains(self.resp, "Siraman Kerajaan")
+        self.assertContains(self.resp, "Ace-low Straight")
+        self.assertContains(self.resp, "Royal Flush")
         self.assertContains(self.resp, "Mulai Bermain")
         # Tamu tidak diarahkan langsung ke Dashboard (PRD bagian 17).
         dashboard = reverse("dashboard:home")
@@ -130,7 +143,7 @@ class HistoryPagesTests(TestCase):
         make_finished(self.user, "cpu")
         make_finished(self.user, "draw")
         resp = self.client.get(reverse("history:list"))
-        for text in ("Kamu Menang", "CPU Menang", "Seri", "Lurus Siraman", "Kartu Tinggi",
+        for text in ("Kamu Menang", "CPU Menang", "Seri", "Straight Flush", "High Card",
                      "Total Permainan", "Menang", "Kalah", "Lihat Detail", "Selesai"):
             self.assertContains(resp, text)
         self.assertNotContains(resp, "Mejamu menunggu.")
@@ -141,6 +154,7 @@ class HistoryPagesTests(TestCase):
         resp = self.client.get(reverse("history:detail", args=[game.pk]))
         for text in ("Kartu Bersama", "Kartu Pribadi", "Lima Kartu Terbaik", "Pemenang",
                      "Kamu Menang", "Kembali ke Riwayat", "Kembali ke Beranda", "♠",
+                     "Kombinasi:", "Straight Flush", "High Card",
                      'aria-label="As dari Sekop"'):
             self.assertContains(resp, text)
         self.assertNotRegex(resp.content.decode(), FORBIDDEN)
@@ -150,3 +164,16 @@ class HistoryPagesTests(TestCase):
         resp = self.client.get(reverse("history:detail", args=[game.pk]))
         self.assertContains(resp, 'aria-label="As dari Sekop"')
         self.assertContains(resp, "CPU Menang")
+
+    def test_detail_api_card_format_has_no_question_marks(self):
+        game = make_finished(self.user, "player")
+        game.player_cards = [{"rank": "A", "suit": "S", "code": "AS"}]
+        game.cpu_cards = [{"rank": "K", "suit": "H", "code": "KH"}]
+        game.save(update_fields=["player_cards", "cpu_cards"])
+        resp = self.client.get(reverse("history:detail", args=[game.pk]))
+        html = resp.content.decode()
+        self.assertContains(resp, 'aria-label="As dari Sekop"')
+        self.assertContains(resp, "♠")
+        self.assertNotContains(resp, "Tidak diketahui")
+        self.assertNotRegex(html, r'class="hx-card__suit" aria-hidden="true">\?')
+

@@ -12,8 +12,6 @@
 <section class="hero">
     <div class="poker-intro" aria-hidden="true">
         <div class="intro-table"></div>
-        <div class="intro-token intro-token--left">POKER</div>
-        <div class="intro-token intro-token--right">POKER</div>
         <div class="intro-card-shell intro-card-shell--left">
             {% include "components/playing_card.html" with rank="A" suit="♠" modifier_class="intro-card" only %}
         </div>
@@ -106,15 +104,15 @@
     <p>Texas Hold'em memakai dua kartu pribadi dan lima kartu bersama. Susun kombinasi lima kartu terbaik.</p>
     <h3>Urutan kombinasi dari tertinggi ke terendah</h3>
     <ol class="hand-rankings">
-        <li><strong>Lurus Siraman</strong> — lima rank berurutan dengan suit yang sama (termasuk Siraman Kerajaan, As tertinggi).</li>
-        <li><strong>Empat Serupa</strong> — empat kartu dengan rank yang sama.</li>
-        <li><strong>Rumah Penuh</strong> — tiga serupa dan satu pasangan.</li>
-        <li><strong>Siraman</strong> — lima kartu dengan suit yang sama, rank tidak harus berurutan.</li>
-        <li><strong>Lurus</strong> — lima rank berurutan, suit berbeda boleh.</li>
-        <li><strong>Tiga Serupa</strong> — tiga kartu dengan rank yang sama.</li>
-        <li><strong>Dua Pasangan</strong> — dua pasang rank yang sama.</li>
-        <li><strong>Satu Pasangan</strong> — satu pasang rank yang sama.</li>
-        <li><strong>Kartu Tinggi</strong> — tidak ada kombinasi; rank tertinggi menang.</li>
+        <li><strong>Straight Flush</strong> — lima rank berurutan dengan suit yang sama (termasuk Royal Flush, As tertinggi).</li>
+        <li><strong>Four of a Kind</strong> — empat kartu dengan rank yang sama.</li>
+        <li><strong>Full House</strong> — tiga serupa dan satu pasangan.</li>
+        <li><strong>Flush</strong> — lima kartu dengan suit yang sama, rank tidak harus berurutan.</li>
+        <li><strong>Straight</strong> — lima rank berurutan, suit berbeda boleh.</li>
+        <li><strong>Three of a Kind</strong> — tiga kartu dengan rank yang sama.</li>
+        <li><strong>Two Pair</strong> — dua pasang rank yang sama.</li>
+        <li><strong>One Pair</strong> — satu pasang rank yang sama.</li>
+        <li><strong>High Card</strong> — tidak ada kombinasi; rank tertinggi menang.</li>
     </ol>
     <p>Jika kombinasi sama, bandingkan rank kartu. Permainan ini dirancang tanpa taruhan.</p>
 </dialog>
