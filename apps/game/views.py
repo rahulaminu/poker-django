@@ -17,6 +17,7 @@ from functools import wraps
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import render
+from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 
 from .services import (
@@ -101,8 +102,18 @@ def new_game(request):
 
 @login_required
 def game_page(request):
-    """Halaman meja poker. State diambil frontend dari endpoint JSON."""
-    return render(request, "game/table.html")
+    """Halaman meja poker: buat sesi baru dan kirim state awal ke template."""
+    game = create_game(request.user)
+    return render(
+        request,
+        "game/table.html",
+        {
+            "session_id": str(game.pk),
+            "advance_url": reverse("game:api-game-advance", args=[game.pk]),
+            "initial_state_json": json.dumps(serialize_game(game)),
+            "dashboard_url": reverse("dashboard:home"),
+        },
+    )
 
 
 @api_login_required

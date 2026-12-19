@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Meja Poker | Poker Django{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/game.css' %}">
+{% endblock %}
+
+{% block content %}
+<section
+  id="poker-table"
+  class="poker-table-container"
+  data-session-id="{{ session_id }}"
+  data-advance-url="{{ advance_url }}"
+  data-initial-state='{{ initial_state_json|escapejs }}'
+  data-cards-img-base="{% static 'images/cards/' %}"
+>
+  {% csrf_token %}
+  <header class="table-header">
+    <div>
+      <h1>Meja Poker</h1>
+      <p id="stage-badge" class="stage-badge">Tahap: -</p>
+    </div>
+    <div id="loading-indicator" class="loading-indicator hidden" aria-live="polite">
+      Memproses...
+    </div>
+  </header>
+
+  <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+  <div class="seat cpu-seat">
+    <h2>CPU</h2>
+    <div id="cpu-cards" class="card-row" aria-label="Kartu CPU"></div>
+    <p id="cpu-hand-label" class="hand-label hidden"></p>
+  </div>
+
+  <div class="community-area">
+    <h2>Kartu Bersama</h2>
+    <div id="community-cards" class="card-row" aria-label="Kartu Bersama"></div>
+  </div>
+
+  <div class="seat player-seat">
+    <h2>Kamu</h2>
+    <div id="player-cards" class="card-row" aria-label="Kartu Kamu"></div>
+    <p id="player-hand-label" class="hand-label hidden"></p>
+  </div>
+
+  <aside id="showdown-panel" class="showdown-panel hidden" aria-live="polite">
+    <h3>Hasil Pertunjukan</h3>
+    <p id="winner-text" class="winner-text"></p>
+    <p id="score-delta-text" class="score-delta-text"></p>
+    <div class="showdown-actions">
+      <a href="{% url 'game:game-page' %}" class="btn btn-secondary">Permainan baru</a>
+      <a href="{{ dashboard_url|default:'/' }}" class="btn btn-ghost">Kembali ke Beranda</a>
+    </div>
+  </aside>
+
+  <footer class="table-controls">
+    <button id="continue-btn" type="button" class="btn btn-primary">Lanjut</button>
+    <a href="{% url 'game:game-page' %}" class="btn btn-secondary">Permainan baru</a>
+    <a href="{% url 'history:list' %}" class="btn btn-ghost">Riwayat</a>
+  </footer>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/game.js' %}?v=3"></script>
+{% endblock %}
