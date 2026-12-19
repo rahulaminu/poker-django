@@ -128,6 +128,7 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
             return;
         }
 
+
         const track = musicTracks[currentTrackIndex];
         if (!track || !track.src) {
             playbackStarted = false;
@@ -166,6 +167,7 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
         if (!playbackStarted) {
             musicMuted = false;
             updateMusicToggle();
+            void playCurrentTrack();
             return;
         }
 
@@ -181,7 +183,7 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
             return;
         }
         currentTrackIndex = (currentTrackIndex + 1) % musicTracks.length;
-        playCurrentTrack();
+        void playCurrentTrack();
     });
 
     musicPlayer.addEventListener("error", () => {
@@ -197,4 +199,5 @@ if (musicPlayer && musicToggle && musicVolume && musicVolumeValue && musicFeedba
         const nextInputs = document.querySelectorAll("input[name='next']");
         nextInputs.forEach(input => input.value = nextParam);
     }
+    void playCurrentTrack();
 }

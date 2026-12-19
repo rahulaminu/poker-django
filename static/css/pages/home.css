@@ -266,7 +266,7 @@
     animation: table-breathe 3.8s ease-in-out 0.12s infinite alternate;
 }
 
-.intro-token {
+.intro-chip {
     position: absolute;
     display: grid;
     width: 82px;
@@ -283,18 +283,18 @@
     opacity: 0;
 }
 
-.intro-token--left {
+.intro-chip--left {
     top: 70%;
     left: -110px;
-    animation: token-left-loop 3.2s cubic-bezier(0.16, 0.8, 0.28, 1) 0.25s infinite alternate;
+    animation: chip-left-loop 3.2s cubic-bezier(0.16, 0.8, 0.28, 1) 0.25s infinite alternate;
 }
 
-.intro-token--right {
+.intro-chip--right {
     top: 70%;
     right: -110px;
     background: #2471a3;
     box-shadow: 0 0 0 5px #2471a3, 0 8px 18px rgb(0 0 0 / 35%);
-    animation: token-right-loop 3.2s cubic-bezier(0.16, 0.8, 0.28, 1) 0.4s infinite alternate;
+    animation: chip-right-loop 3.2s cubic-bezier(0.16, 0.8, 0.28, 1) 0.4s infinite alternate;
 }
 
 .intro-card-shell {
@@ -344,7 +344,7 @@
     }
 }
 
-@keyframes token-left-loop {
+@keyframes chip-left-loop {
     from {
         transform: translateX(0) rotate(-20deg);
         opacity: 0.62;
@@ -355,7 +355,7 @@
     }
 }
 
-@keyframes token-right-loop {
+@keyframes chip-right-loop {
     from {
         transform: translateX(0) rotate(20deg);
         opacity: 0.62;
