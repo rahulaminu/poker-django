@@ -1,3 +1,28 @@
+# AI untuk membantu pekerjaan
+1. Claude
+2. Gemini
+3. Deepseek
+4. Chat GPT
+
+## Harness ai
+1. opencode
+2. antigravity
+
+---
+
+## Nama Anggota Tim
+| Anggota | NIM |
+|---------|----------------------------------|
+| Achmad Fikri Abdad Al-Madhani | C030325058 |
+| Muhammad Hafidz Nur Akbar | C030325025 |
+| Sunta Aditya Pangestu | C030325051 |
+| Hafidz Al Anshori | C030325012 |
+| Achmad Syabila | C030325107 |
+| M. Fariz Lutfi | C030325126 |
+| Rahul Aminu | C030325115 |
+
+---
+
 # Poker Django
 
 Web-based Poker Game built with Django.
